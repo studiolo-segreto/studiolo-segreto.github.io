@@ -599,7 +599,7 @@ const Player = (() => {
 async function openKenja(i) {
   const l = door("kenja").lessons[i];
   const name = (PHONE && l.phone) || l.pc;
-  toast("黒板を開いています…", 8000);
+  toast("開いています…", 8000);
   try {
     const data = await openFile(name);
     if (blobUrl) URL.revokeObjectURL(blobUrl);
