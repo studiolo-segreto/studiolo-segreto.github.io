@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>The Study</title>
+<style>
+:root {
+  --paper: #f3ecdd; --paper2: #ebe2cf; --card: #fbf7ee; --ink: #2b2620; --ink2: #5d5446; --ink3: #8a7f6c;
+  --rule: #d8ccb2; --green: #22433a; --green2: #e1e9e2; --wine: #6e2a33; --gold: #a8843f;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+  --sans: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1d1a16; --paper2: #24201b; --card: #2a2520; --ink: #ece4d4; --ink2: #c3b8a3; --ink3: #948a77;
+    --rule: #463e33; --green: #9cc7b6; --green2: #2b3a34; --wine: #d99aa2; --gold: #d2b06a; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+body { min-height: 100vh; }
+button { font: inherit; cursor: pointer; }
+.hidden { display: none !important; }
+
+/* gate */
+#gate { min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  background: linear-gradient(rgba(20,17,13,.55), rgba(20,17,13,.75)), var(--gate-img, none) center / cover no-repeat, #2a241d; }
+#gate form { width: min(380px, 100%); background: rgba(251,247,238,.96); color: #2b2620; padding: 34px 30px 26px;
+  border: 1px solid #c9b78f; box-shadow: 0 0 0 6px rgba(251,247,238,.12), 0 18px 50px rgba(0,0,0,.45); text-align: center; }
+#gate h1 { font-family: var(--serif); font-weight: 600; letter-spacing: .18em; margin: 0 0 4px; font-size: 26px; }
+#gate .orn { color: #a8843f; letter-spacing: .5em; font-size: 12px; margin-bottom: 22px; }
+#gate input[type=password] { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #c9b78f; background: #fffdf8;
+  font-family: var(--sans); color: #2b2620; }
+#gate label { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 13px; color: #5d5446; margin: 12px 0 16px; }
+#gate button { width: 100%; padding: 11px; background: #22433a; color: #f3ecdd; border: 0; letter-spacing: .2em; font-family: var(--serif); font-size: 15px; }
+#gate .msg { min-height: 1.4em; font-size: 13px; color: #6e2a33; margin-top: 12px; }
+
+/* study */
+header { position: relative; padding: 46px 20px 30px; text-align: center; border-bottom: 1px solid var(--rule);
+  background: linear-gradient(rgba(243,236,221,.15), var(--paper)), var(--banner-img, none) center / cover no-repeat, var(--paper2); }
+header h1 { font-family: var(--serif); font-weight: 600; font-size: 34px; letter-spacing: .2em; margin: 0; }
+header .jp { font-family: var(--serif); color: var(--ink2); letter-spacing: .6em; margin-top: 6px; font-size: 14px; }
+header .built { font-size: 12px; color: var(--ink3); margin-top: 12px; }
+header .lock { position: absolute; top: 12px; right: 12px; background: none; border: 1px solid var(--rule); color: var(--ink2);
+  padding: 5px 10px; font-size: 12px; }
+main { max-width: 980px; margin: 0 auto; padding: 8px 18px 70px; }
+h2 { font-family: var(--serif); font-weight: 600; font-size: 21px; margin: 38px 0 4px; display: flex; align-items: baseline; gap: 12px; }
+h2 .en { font-family: Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); font-size: 14px; letter-spacing: .08em; }
+.lead { color: var(--ink3); font-size: 13px; margin: 0 0 14px; }
+h2::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule); transform: translateY(-5px); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--rule); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+.card.pin { border-top: 3px solid var(--green); }
+.card .head { display: flex; gap: 12px; align-items: flex-start; }
+.card .em { flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--green2) center / cover no-repeat; display: grid; place-items: center;
+  font-family: var(--serif); color: var(--green); font-size: 20px; }
+.card h3 { font-family: var(--serif); font-weight: 600; font-size: 17px; margin: 2px 0 2px; line-height: 1.35; }
+.card .sub { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.meta { font-size: 12px; color: var(--ink3); display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.meta b { color: var(--green); font-weight: 600; }
+.fresh { color: var(--wine) !important; font-weight: 600; }
+.paths { font-size: 12px; border-top: 1px dotted var(--rule); padding-top: 8px; display: grid; gap: 4px; }
+.path { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.path .k { flex: 0 0 3.2em; color: var(--ink3); }
+.path code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--ink2); }
+.copy { flex: 0 0 auto; background: none; border: 1px solid var(--rule); color: var(--ink2); font-size: 11px; padding: 1px 7px; }
+.note { font-size: 12px; color: var(--ink2); background: var(--paper2); padding: 6px 8px; }
+.warn { font-size: 12px; color: var(--wine); }
+.open { align-self: flex-start; margin-top: 2px; background: var(--green); color: var(--paper); border: 0; padding: 8px 16px; font-family: var(--serif);
+  letter-spacing: .1em; text-decoration: none; font-size: 14px; }
+.open.off { background: var(--rule); color: var(--ink3); pointer-events: none; }
+
+.recent { background: var(--card); border: 1px solid var(--rule); }
+.recent .row { display: flex; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--rule); font-size: 14px; align-items: baseline; }
+.recent .row:last-child { border-bottom: 0; }
+.recent .when { flex: 0 0 6.6em; white-space: nowrap; color: var(--ink3); font-size: 12px; }
+.recent .what { flex: 1; min-width: 0; }
+.recent .kind { color: var(--ink3); font-size: 12px; }
+
+details.shelf { background: var(--card); border: 1px solid var(--rule); margin-bottom: 8px; }
+details.shelf summary { padding: 11px 14px; font-family: var(--serif); font-size: 16px; cursor: pointer; }
+details.shelf summary span { color: var(--ink3); font-family: var(--sans); font-size: 12px; margin-left: 8px; }
+.srow { padding: 9px 14px; border-top: 1px solid var(--rule); display: grid; gap: 3px; }
+.srow .n { font-size: 14px; }
+.srow .m { font-size: 12px; color: var(--ink3); }
+
+#viewer { position: fixed; inset: 0; background: var(--paper); z-index: 10; display: flex; flex-direction: column; }
+#viewer .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--rule); font-family: var(--serif); }
+#viewer .bar button { background: none; border: 1px solid var(--rule); color: var(--ink); padding: 4px 12px; }
+#viewer iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+#toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 7px 14px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+#toast.on { opacity: 1; }
+footer { text-align: center; color: var(--ink3); font-size: 11px; padding: 30px 0 10px; font-family: var(--serif); letter-spacing: .2em; }
+</style>
+</head>
+<body>
+
+<section id="gate">
+  <form id="gf" autocomplete="off">
+    <h1>The Study</h1>
+    <div class="orn">✦ ✦ ✦</div>
+    <input id="pw" type="password" placeholder="Passphrase" autocomplete="current-password" required>
+    <label><input id="remember" type="checkbox"> Remember on this device</label>
+    <button type="submit">Enter</button>
+    <div class="msg" id="gmsg"></div>
+  </form>
+</section>
+
+<div id="study" class="hidden">
+  <header>
+    <button class="lock" id="lock">鍵をかける</button>
+    <h1>The Study</h1>
+    <div class="jp">書斎</div>
+    <div class="built" id="built"></div>
+  </header>
+  <main id="main"></main>
+  <footer>✦</footer>
+</div>
+
+<div id="viewer" class="hidden">
+  <div class="bar"><span id="vtitle"></span><button id="vclose">閉じる</button></div>
+  <iframe id="vframe" title="viewer"></iframe>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const SALT = "c4f62c0f508c11fb2a5d793260ae6805", ITER = 600000, STORE = "study_k";
+const $ = s => document.querySelector(s);
+const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
+const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join("");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+let K = null, CAT = null, blobUrl = null;
+
+async function keysFrom(raw) {
+  return {
+    raw,
+    enc: await crypto.subtle.importKey("raw", raw.slice(0, 32), "AES-CBC", false, ["decrypt"]),
+    mac: await crypto.subtle.importKey("raw", raw.slice(32), {name: "HMAC", hash: "SHA-256"}, false, ["verify"])
+  };
+}
+async function derive(pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({name: "PBKDF2", salt: unhex(SALT), iterations: ITER, hash: "SHA-256"}, base, 512);
+  return keysFrom(new Uint8Array(bits));
+}
+async function openFile(name) {
+  const r = await fetch("data/" + name, {cache: "no-cache"});
+  if (!r.ok) throw new Error("fetch " + r.status);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  const body = buf.slice(0, buf.length - 32), tag = buf.slice(buf.length - 32);
+  if (!await crypto.subtle.verify("HMAC", K.mac, tag, body)) throw new Error("verify");
+  return new Uint8Array(await crypto.subtle.decrypt({name: "AES-CBC", iv: body.slice(0, 16)}, K.enc, body.slice(16)));
+}
+async function unlock(keys) {
+  K = keys;
+  CAT = JSON.parse(new TextDecoder().decode(await openFile("catalog.bin")));
+  $("#gate").classList.add("hidden"); $("#study").classList.remove("hidden");
+  render();
+}
+
+$("#gf").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("#gmsg").textContent = "…";
+  try {
+    const keys = await derive($("#pw").value);
+    await unlock(keys);
+    if ($("#remember").checked) localStorage.setItem(STORE, hex(keys.raw));
+    $("#pw").value = ""; $("#gmsg").textContent = "";
+  } catch (err) { K = null; $("#gmsg").textContent = err.message === "verify" ? "Not recognized." : "Could not open (" + err.message + ")."; }
+});
+$("#lock").onclick = () => { localStorage.removeItem(STORE); K = null; CAT = null; $("#main").innerHTML = "";
+  $("#study").classList.add("hidden"); $("#gate").classList.remove("hidden"); };
+
+function toast(s) { const t = $("#toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1600); }
+function ago(s) {
+  if (!s) return "—";
+  const d = new Date(s.replace(" ", "T")), now = new Date();
+  const days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  return days <= 0 ? "今日" : days === 1 ? "昨日" : days < 31 ? days + "日前" : s.slice(0, 10);
+}
+const isFresh = s => s && (Date.now() - new Date(s.replace(" ", "T"))) < 3 * 864e5;
+function pathRow(k, p) {
+  return p ? `<div class="path"><span class="k">${k}</span><code>${esc(p)}</code><button class="copy" data-copy="${esc(p)}">写す</button></div>` : "";
+}
+const glyph = {games: "遊", audio: "聴", read: "読"};
+
+function card(x) {
+  const meta = [];
+  if (x.version) meta.push(`<b>${esc(x.version)}</b>`);
+  meta.push(`<span class="${isFresh(x.updated) ? "fresh" : ""}">更新 ${esc(ago(x.updated))}${x.updated ? "（" + esc(x.updated) + "）" : ""}</span>`);
+  if (x.files > 1) meta.push(`${x.files} ファイル`);
+  let open;
+  if (x.data) open = `<button class="open" data-file="${esc(x.data)}" data-title="${esc(x.title)}">開く</button>`;
+  else if (x.url) open = `<a class="open" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">開く</a>`;
+  else open = `<span class="open off">開く先が未設定</span>`;
+  return `<article class="card${x.pinned ? " pin" : ""}">
+    <div class="head"><div class="em em-${esc(x.section)}">${glyph[x.section] || "書"}</div>
+      <div><h3>${esc(x.title)}</h3><div class="sub">${esc(x.sub)}</div></div></div>
+    <div class="meta">${meta.join("")}</div>
+    ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
+    ${x.master_ok === false ? `<div class="warn">正本が見つかりません（場所が変わった可能性）</div>` : ""}
+    ${open}
+    <div class="paths">${pathRow("正本", x.master)}${pathRow("工房", x.workshop)}${x.drive_folder ? pathRow("ドライブ", x.drive_folder) : ""}</div>
+  </article>`;
+}
+
+function render() {
+  const items = CAT.items;
+  $("#built").textContent = "目録の作成 " + CAT.built;
+  let h = "";
+  const pinned = items.filter(x => x.pinned);
+  if (pinned.length) h += `<h2>いま取り組んでいるもの<span class="en">At the desk</span></h2><p class="lead">机の上に出してあるもの</p><div class="grid">${pinned.map(card).join("")}</div>`;
+
+  const recent = [
+    ...items.filter(x => x.updated).map(x => ({when: x.updated, what: x.title, kind: "書斎の目録"})),
+    ...CAT.shelf.flatMap(c => c.rows.filter(r => r.updated).map(r => ({when: r.updated, what: r.name, kind: c.title})))
+  ].sort((a, b) => b.when.localeCompare(a.when)).slice(0, 8);
+  h += `<h2>最近変わったもの<span class="en">Recently changed</span></h2><p class="lead">正本の中でいちばん新しいファイルの時刻で並べています（目録を作った時点）</p>
+    <div class="recent">${recent.map(r => `<div class="row"><span class="when ${isFresh(r.when) ? "fresh" : ""}">${esc(ago(r.when))}</span><span class="what">${esc(r.what)}</span><span class="kind">${esc(r.kind)}</span></div>`).join("")}</div>`;
+
+  for (const s of CAT.sections) {
+    const xs = items.filter(x => x.section === s.id);
+    if (!xs.length) continue;
+    h += `<h2>${esc(s.title)}<span class="en">${esc(s.en)}</span></h2><p class="lead">${esc(s.note)}</p><div class="grid">${xs.map(card).join("")}</div>`;
+  }
+
+  h += `<h2>${esc(CAT.shelf_title)}<span class="en">The shelves</span></h2><p class="lead">${esc(CAT.shelf_lead)}</p>`;
+  for (const c of CAT.shelf) {
+    h += `<details class="shelf"><summary>${esc(c.title)}<span>${c.rows.length} 件</span></summary>${c.rows.map(r => `
+      <div class="srow"><div class="n">${esc(r.name)}</div>
+        <div class="m"><span class="${isFresh(r.updated) ? "fresh" : ""}">更新 ${esc(ago(r.updated))}${r.updated ? "（" + esc(r.updated) + "）" : ""}</span>・${r.files} ファイル${r.ok ? "" : "・<span class='warn'>リンク切れ</span>"}</div>
+        ${pathRow("場所", r.path)}</div>`).join("")}</details>`;
+  }
+  $("#main").innerHTML = h;
+}
+
+document.addEventListener("click", async e => {
+  const c = e.target.closest("[data-copy]");
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("場所を写しました（Finder で ⌘⇧G に貼る）"); } catch (_) { toast("写せませんでした"); } return; }
+  const f = e.target.closest("[data-file]");
+  if (f) {
+    try {
+      const data = await openFile(f.dataset.file);
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      blobUrl = URL.createObjectURL(new Blob([data], {type: "text/html"}));
+      $("#vtitle").textContent = f.dataset.title; $("#vframe").src = blobUrl; $("#viewer").classList.remove("hidden");
+    } catch (err) { toast("開けませんでした（" + err.message + "）"); }
+  }
+});
+$("#vclose").onclick = () => { $("#viewer").classList.add("hidden"); $("#vframe").src = "about:blank"; };
+
+// optional artwork: used only when the files exist
+for (const [v, f] of [["--gate-img", "img/gate.jpg"], ["--banner-img", "img/banner.jpg"]]) {
+  const im = new Image(); im.onload = () => document.documentElement.style.setProperty(v, `url("${f}")`); im.src = f;
+}
+
+(async () => {
+  const saved = localStorage.getItem(STORE);
+  if (saved) { try { await unlock(await keysFrom(unhex(saved))); } catch (_) { localStorage.removeItem(STORE); K = null; } }
+})();
+</script>
+</body>
+</html>
