@@ -2,137 +2,221 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>The Study</title>
+<title>Studiolo Segreto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho+B1:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --paper: #f3ecdd; --paper2: #ebe2cf; --card: #fbf7ee; --ink: #2b2620; --ink2: #5d5446; --ink3: #8a7f6c;
-  --rule: #d8ccb2; --green: #22433a; --green2: #e1e9e2; --wine: #6e2a33; --gold: #a8843f;
-  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
-  --sans: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+:root{
+  --ink:#0a0d17; --navy:#121a33; --navy2:#1b2648;
+  --gold:#d8b26a; --gold-hi:#f3dca2; --gold-lo:#8a6a32;
+  --wine:#9a2f3f; --wine-hi:#d4707c; --wine-lo:#5a1822;
+  --parch:#efe4c8; --text:#f1e9d6; --muted:#c3b48f;
+  --serif-h:"Cinzel","Trajan Pro",Georgia,serif;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #1d1a16; --paper2: #24201b; --card: #2a2520; --ink: #ece4d4; --ink2: #c3b8a3; --ink3: #948a77;
-    --rule: #463e33; --green: #9cc7b6; --green2: #2b3a34; --wine: #d99aa2; --gold: #d2b06a; }
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--text);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* wax seal */
+.wax{display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+
+/* ---------- gate ---------- */
+#gate{position:fixed;inset:0;background:var(--ink)}
+#gate .gbg{position:absolute;inset:0;background:url(gate.jpg) center/cover}
+#gate .gveil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(30,8,14,.2),rgba(10,6,12,.78) 85%)}
+#gate .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+#gate .gtitle{margin:0 0 40px;text-align:center;font:700 clamp(32px,6vw,66px)/1.08 var(--serif-h);letter-spacing:.08em;color:var(--parch);text-shadow:0 4px 28px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
+#gate .gtitle small{display:block;margin-top:14px;font:italic 600 clamp(16px,1.9vw,22px)/1 var(--serif);letter-spacing:.34em;color:#e8a0aa;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+.seal{position:relative;width:min(420px,calc(100% - 32px));margin:14px auto calc(18px + env(safe-area-inset-bottom));
+  padding:40px 20px 16px;border:1px solid var(--gold-lo);border-radius:6px;
+  background:linear-gradient(180deg,rgba(28,14,24,.93),rgba(10,13,23,.95));
+  box-shadow:0 0 0 4px rgba(10,13,23,.6),0 0 0 5px rgba(154,47,63,.55),0 0 0 8px rgba(10,13,23,.5),0 0 0 9px rgba(216,178,106,.3),0 18px 50px rgba(0,0,0,.6)}
+.seal .wax{position:absolute;left:50%;top:-30px;width:60px;height:60px;transform:translateX(-50%)}
+.seal h2{margin:0 0 12px;text-align:center;font:600 13px/1 var(--serif-h);letter-spacing:.32em;color:var(--gold-hi);text-transform:uppercase}
+.seal form{display:flex;gap:8px}
+.seal input[type=password]{flex:1;min-width:0;padding:10px 12px;border-radius:4px;border:1px solid var(--gold-lo);
+  background:rgba(239,228,200,.06);color:var(--parch);font-size:18px;letter-spacing:.08em;outline:none}
+.seal input[type=password]:focus{border-color:var(--wine-hi);box-shadow:0 0 0 2px rgba(212,112,124,.3)}
+.btn{cursor:pointer;padding:10px 18px;border-radius:4px;border:1px solid var(--gold);text-decoration:none;display:inline-block;
+  background:linear-gradient(180deg,#e6c47c,#a67d3c);color:#1a1206;font:700 13px/1 var(--serif-h);letter-spacing:.16em;text-transform:uppercase}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.seal .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:15px;color:var(--muted)}
+.seal label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.seal input[type=checkbox]{accent-color:var(--wine)}
+.seal .err{min-height:1.2em;color:#f0a58a;font-style:italic}
+
+/* ---------- study ---------- */
+#study .bg{position:fixed;inset:0;background:center/cover;transform:scale(1.02)}
+#study .veil{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(10,13,23,.1),rgba(10,13,23,.72) 80%),linear-gradient(180deg,rgba(10,13,23,.55),rgba(10,13,23,.35) 30%,rgba(10,13,23,.88))}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(50px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font:700 clamp(14px,2vw,18px)/1 var(--serif-h);letter-spacing:.22em;color:var(--gold-hi);text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.brand i{font-style:normal;color:var(--wine-hi)}
+.link{background:none;border:0;cursor:pointer;color:var(--muted);font:500 13px/1 var(--serif-h);letter-spacing:.14em;text-transform:uppercase;padding:6px 0}
+.link:hover{color:var(--gold-hi)}
+.headline{text-align:center;margin:clamp(26px,7vh,70px) 0 8px}
+.headline .wax{width:74px;height:74px;margin:0 auto 14px}
+.headline h1{margin:0;font:700 clamp(30px,5.6vw,60px)/1.08 var(--serif-h);letter-spacing:.08em;color:var(--parch);text-shadow:0 4px 24px rgba(0,0,0,.85)}
+.headline .jp{margin:10px 0 0;font:700 clamp(15px,1.8vw,19px)/1.4 var(--mincho);letter-spacing:.5em;color:var(--wine-hi);text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.headline p{margin:14px auto 0;display:inline-block;padding:3px 16px;background:rgba(10,13,23,.45);border-radius:20px;max-width:640px;font:500 clamp(13px,1.6vw,16px)/1.6 var(--mincho);color:var(--muted);text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.ornament{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--wine-hi);margin:14px 0 4px;font-size:12px}
+.ornament:before,.ornament:after{content:"";height:1px;width:min(160px,22vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament:after{transform:scaleX(-1)}
+
+.doors{--gap:clamp(12px,1.8vw,22px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);margin-top:clamp(24px,5vh,48px)}
+.doors > .door{flex:0 1 calc((100% - 2 * var(--gap)) / 3);min-width:0}
+.door{position:relative;cursor:pointer;text-align:center;padding:30px 18px 22px;border:1px solid rgba(216,178,106,.55);border-radius:140px 140px 6px 6px;
+  background:linear-gradient(180deg,rgba(27,38,72,.8),rgba(10,13,23,.92));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  box-shadow:inset 0 0 0 5px rgba(10,13,23,.55),inset 0 0 0 6px rgba(154,47,63,.5),0 20px 40px rgba(0,0,0,.45);
+  transition:transform .25s ease,box-shadow .25s ease;color:var(--text)}
+.door:hover,.door:focus-visible{transform:translateY(-4px);box-shadow:inset 0 0 0 5px rgba(10,13,23,.55),inset 0 0 0 6px rgba(212,112,124,.7),0 26px 50px rgba(0,0,0,.55),0 0 34px rgba(216,178,106,.2);outline:none}
+.door .num{font:700 14px/1 var(--serif-h);color:var(--gold);letter-spacing:.3em;margin-top:6px}
+.door h3{margin:12px 0 8px;font:700 clamp(16px,1.8vw,21px)/1.2 var(--serif-h);letter-spacing:.08em;color:var(--gold-hi)}
+.door p.jname{margin:0 auto;font:800 clamp(18px,2vw,24px)/1.3 var(--mincho);letter-spacing:.16em;color:var(--parch)}
+.door .count{display:inline-block;margin-top:14px;font:500 12px/1 var(--serif-h);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border-top:1px solid rgba(154,47,63,.6);padding-top:10px}
+
+.hall-head{text-align:center;margin:clamp(46px,9vh,86px) 0 clamp(18px,3vh,30px);scroll-margin-top:16px}
+.hall-head .num{font:700 13px/1 var(--serif-h);color:var(--gold);letter-spacing:.34em}
+.hall-head .en{margin-top:8px;font:600 clamp(12px,1.3vw,14px)/1 var(--serif-h);letter-spacing:.28em;text-transform:uppercase;color:var(--wine-hi)}
+.hall-head h2{margin:10px 0 10px;font:800 clamp(26px,4vw,42px)/1.2 var(--mincho);letter-spacing:.12em;color:var(--parch);text-shadow:0 4px 24px rgba(0,0,0,.85)}
+.hall-head p{margin:0 auto;display:inline-block;padding:4px 16px;background:rgba(10,13,23,.5);border-radius:20px;max-width:680px;font:500 clamp(13px,1.6vw,16px)/1.6 var(--mincho);color:var(--muted)}
+
+.cards{display:flex;flex-direction:column;gap:14px;max-width:1040px;margin:0 auto}
+.lrow{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:stretch;gap:0 22px;min-height:150px;
+  color:var(--text);padding:0 24px 0 0;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(31,43,82,.92),rgba(14,19,38,.94) 40%,rgba(10,13,23,.95));
+  box-shadow:inset 0 0 0 3px rgba(10,13,23,.5),inset 0 0 0 4px rgba(216,178,106,.22),0 12px 28px rgba(0,0,0,.45)}
+.lrow.pin{border-left:3px solid var(--wine)}
+.lrow .pic{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,rgba(243,220,162,.25),transparent 65%)}
+.lrow .pic img{position:absolute;left:50%;top:10px;height:175%;max-width:none;transform:translateX(-50%);transform-origin:50% 0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.lrow .pic .medal{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--gold);box-shadow:inset 0 0 0 4px rgba(10,13,23,.6),inset 0 0 0 5px rgba(154,47,63,.7),0 8px 18px rgba(0,0,0,.6);
+  background:radial-gradient(circle at 40% 35%,#26345f,#0d1222);font:800 34px/1 var(--mincho);color:var(--gold-hi)}
+.lrow .txt{align-self:center;padding:18px 0;min-width:0}
+.lrow h4{margin:0;font:800 clamp(19px,2.1vw,25px)/1.3 var(--mincho);letter-spacing:.04em;color:var(--parch)}
+.lrow .detail{margin:6px 0 0;font:500 clamp(13px,1.4vw,15px)/1.65 var(--mincho);color:var(--muted)}
+.lrow .note{margin:8px 0 0;padding:4px 10px;border-left:2px solid var(--wine);background:rgba(154,47,63,.14);font:500 13px/1.6 var(--mincho);color:var(--text)}
+.lrow .warn{margin-top:6px;font:700 13px/1.5 var(--mincho);color:#f0a58a}
+.paths{margin-top:10px;display:grid;gap:4px}
+.path{display:flex;gap:8px;align-items:baseline;min-width:0;font:500 12px/1.5 var(--mincho)}
+.path .k{flex:0 0 3.6em;color:var(--gold)}
+.path code{flex:1;min-width:0;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,Menlo,monospace;color:var(--muted)}
+.copy{flex:none;cursor:pointer;background:rgba(10,13,23,.6);border:1px solid var(--gold-lo);border-radius:3px;color:var(--gold-hi);font:600 11px/1 var(--mincho);padding:3px 8px}
+.copy:hover{border-color:var(--gold)}
+.lrow .meta{align-self:center;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:600 14px/1.5 var(--mincho);color:var(--muted);white-space:nowrap}
+.lrow .meta .ver{font:700 16px/1 var(--mincho);color:var(--gold-hi)}
+.fresh{color:var(--wine-hi)!important}
+.btn.off{background:rgba(195,180,143,.15);border-color:var(--gold-lo);color:var(--muted);pointer-events:none}
+
+.panel{max-width:1040px;margin:0 auto;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(27,38,72,.9),rgba(10,13,23,.95));box-shadow:inset 0 0 0 3px rgba(10,13,23,.5),inset 0 0 0 4px rgba(216,178,106,.22),0 12px 28px rgba(0,0,0,.45)}
+.rrow{display:flex;gap:16px;align-items:baseline;padding:11px 20px;border-top:1px solid rgba(216,178,106,.18);font:500 15px/1.5 var(--mincho)}
+.rrow:first-child{border-top:0}
+.rrow .when{flex:0 0 7em;color:var(--muted);font-size:13px;white-space:nowrap}
+.rrow .what{flex:1;min-width:0;color:var(--parch)}
+.rrow .kind{color:var(--gold);font-size:12px}
+details.shelf{max-width:1040px;margin:0 auto 10px;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;background:linear-gradient(180deg,rgba(27,38,72,.88),rgba(10,13,23,.95))}
+details.shelf summary{cursor:pointer;padding:14px 20px;font:800 17px/1.4 var(--mincho);letter-spacing:.08em;color:var(--gold-hi);list-style:none}
+details.shelf summary::-webkit-details-marker{display:none}
+details.shelf summary:before{content:"✦";margin-right:12px;font-size:.6em;vertical-align:middle;color:var(--wine-hi)}
+details.shelf summary span{margin-left:10px;font:500 12px/1 var(--serif-h);letter-spacing:.2em;color:var(--muted)}
+.srow{padding:11px 20px;border-top:1px solid rgba(216,178,106,.18);display:grid;gap:4px}
+.srow .n{font:700 15px/1.5 var(--mincho);color:var(--parch)}
+.srow .m{font:500 12px/1.5 var(--mincho);color:var(--muted)}
+
+footer{text-align:center;margin-top:60px;font:500 12px/1 var(--serif-h);letter-spacing:.4em;color:var(--muted);text-transform:uppercase}
+footer i{font-style:normal;color:var(--wine-hi)}
+
+#viewer{position:fixed;inset:0;z-index:20;background:var(--ink);display:flex;flex-direction:column}
+#viewer .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--gold-lo);font:700 15px/1.3 var(--mincho);color:var(--parch)}
+#viewer iframe{flex:1;border:0;width:100%;background:#fff}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;padding:8px 16px;border:1px solid var(--gold-lo);border-radius:4px;background:rgba(10,13,23,.95);color:var(--parch);font:500 13px/1.4 var(--mincho);opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+
+@media (max-width:760px){
+  .doors > .door{flex-basis:calc((100% - var(--gap)) / 2)}
+  .door{padding:24px 12px 18px}
+  .lrow{grid-template-columns:92px minmax(0,1fr);gap:0 12px;padding:0 12px 0 0;min-height:128px}
+  .lrow .meta{grid-column:2;align-items:flex-start;text-align:left;padding-bottom:16px;white-space:normal}
+  .lrow .pic{grid-row:span 2}
+  .lrow .pic .medal{width:60px;height:60px;margin:-30px 0 0 -30px;font-size:24px}
+  .rrow{padding:10px 14px;gap:10px}
+  .rrow .kind{display:none}
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
-body { min-height: 100vh; }
-button { font: inherit; cursor: pointer; }
-.hidden { display: none !important; }
-
-/* gate */
-#gate { min-height: 100vh; display: grid; place-items: center; padding: 24px;
-  background: linear-gradient(rgba(20,17,13,.55), rgba(20,17,13,.75)), var(--gate-img, none) center / cover no-repeat, #2a241d; }
-#gate form { width: min(380px, 100%); background: rgba(251,247,238,.96); color: #2b2620; padding: 34px 30px 26px;
-  border: 1px solid #c9b78f; box-shadow: 0 0 0 6px rgba(251,247,238,.12), 0 18px 50px rgba(0,0,0,.45); text-align: center; }
-#gate h1 { font-family: var(--serif); font-weight: 600; letter-spacing: .18em; margin: 0 0 4px; font-size: 26px; }
-#gate .orn { color: #a8843f; letter-spacing: .5em; font-size: 12px; margin-bottom: 22px; }
-#gate input[type=password] { width: 100%; padding: 12px 14px; font-size: 16px; border: 1px solid #c9b78f; background: #fffdf8;
-  font-family: var(--sans); color: #2b2620; }
-#gate label { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 13px; color: #5d5446; margin: 12px 0 16px; }
-#gate button { width: 100%; padding: 11px; background: #22433a; color: #f3ecdd; border: 0; letter-spacing: .2em; font-family: var(--serif); font-size: 15px; }
-#gate .msg { min-height: 1.4em; font-size: 13px; color: #6e2a33; margin-top: 12px; }
-
-/* study */
-header { position: relative; padding: 46px 20px 30px; text-align: center; border-bottom: 1px solid var(--rule);
-  background: linear-gradient(rgba(243,236,221,.15), var(--paper)), var(--banner-img, none) center / cover no-repeat, var(--paper2); }
-header h1 { font-family: var(--serif); font-weight: 600; font-size: 34px; letter-spacing: .2em; margin: 0; }
-header .jp { font-family: var(--serif); color: var(--ink2); letter-spacing: .6em; margin-top: 6px; font-size: 14px; }
-header .built { font-size: 12px; color: var(--ink3); margin-top: 12px; }
-header .lock { position: absolute; top: 12px; right: 12px; background: none; border: 1px solid var(--rule); color: var(--ink2);
-  padding: 5px 10px; font-size: 12px; }
-main { max-width: 980px; margin: 0 auto; padding: 8px 18px 70px; }
-h2 { font-family: var(--serif); font-weight: 600; font-size: 21px; margin: 38px 0 4px; display: flex; align-items: baseline; gap: 12px; }
-h2 .en { font-family: Georgia, serif; font-style: italic; font-weight: 400; color: var(--gold); font-size: 14px; letter-spacing: .08em; }
-.lead { color: var(--ink3); font-size: 13px; margin: 0 0 14px; }
-h2::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule); transform: translateY(-5px); }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-.card { background: var(--card); border: 1px solid var(--rule); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; position: relative; }
-.card.pin { border-top: 3px solid var(--green); }
-.card .head { display: flex; gap: 12px; align-items: flex-start; }
-.card .em { flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--green2) center / cover no-repeat; display: grid; place-items: center;
-  font-family: var(--serif); color: var(--green); font-size: 20px; }
-.card h3 { font-family: var(--serif); font-weight: 600; font-size: 17px; margin: 2px 0 2px; line-height: 1.35; }
-.card .sub { font-size: 13px; color: var(--ink2); line-height: 1.6; }
-.meta { font-size: 12px; color: var(--ink3); display: flex; flex-wrap: wrap; gap: 4px 12px; }
-.meta b { color: var(--green); font-weight: 600; }
-.fresh { color: var(--wine) !important; font-weight: 600; }
-.paths { font-size: 12px; border-top: 1px dotted var(--rule); padding-top: 8px; display: grid; gap: 4px; }
-.path { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
-.path .k { flex: 0 0 3.2em; color: var(--ink3); }
-.path code { flex: 1; min-width: 0; overflow-wrap: anywhere; font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--ink2); }
-.copy { flex: 0 0 auto; background: none; border: 1px solid var(--rule); color: var(--ink2); font-size: 11px; padding: 1px 7px; }
-.note { font-size: 12px; color: var(--ink2); background: var(--paper2); padding: 6px 8px; }
-.warn { font-size: 12px; color: var(--wine); }
-.open { align-self: flex-start; margin-top: 2px; background: var(--green); color: var(--paper); border: 0; padding: 8px 16px; font-family: var(--serif);
-  letter-spacing: .1em; text-decoration: none; font-size: 14px; }
-.open.off { background: var(--rule); color: var(--ink3); pointer-events: none; }
-
-.recent { background: var(--card); border: 1px solid var(--rule); }
-.recent .row { display: flex; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--rule); font-size: 14px; align-items: baseline; }
-.recent .row:last-child { border-bottom: 0; }
-.recent .when { flex: 0 0 6.6em; white-space: nowrap; color: var(--ink3); font-size: 12px; }
-.recent .what { flex: 1; min-width: 0; }
-.recent .kind { color: var(--ink3); font-size: 12px; }
-
-details.shelf { background: var(--card); border: 1px solid var(--rule); margin-bottom: 8px; }
-details.shelf summary { padding: 11px 14px; font-family: var(--serif); font-size: 16px; cursor: pointer; }
-details.shelf summary span { color: var(--ink3); font-family: var(--sans); font-size: 12px; margin-left: 8px; }
-.srow { padding: 9px 14px; border-top: 1px solid var(--rule); display: grid; gap: 3px; }
-.srow .n { font-size: 14px; }
-.srow .m { font-size: 12px; color: var(--ink3); }
-
-#viewer { position: fixed; inset: 0; background: var(--paper); z-index: 10; display: flex; flex-direction: column; }
-#viewer .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid var(--rule); font-family: var(--serif); }
-#viewer .bar button { background: none; border: 1px solid var(--rule); color: var(--ink); padding: 4px 12px; }
-#viewer iframe { flex: 1; border: 0; width: 100%; background: #fff; }
-#toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 7px 14px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
-#toast.on { opacity: 1; }
-footer { text-align: center; color: var(--ink3); font-size: 11px; padding: 30px 0 10px; font-family: var(--serif); letter-spacing: .2em; }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="wx" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#c44a5a"/><stop offset=".55" stop-color="#8e2636"/><stop offset="1" stop-color="#4e1019"/></radialGradient>
+    <symbol id="waxseal" viewBox="0 0 100 100">
+      <path fill="url(#wx)" d="M50 4c6 0 8 5 13 6s10-2 14 2 1 9 4 13 8 5 9 10-3 8-3 13 4 9 2 14-8 5-11 9-2 9-7 11-9-1-14 1-7 7-13 7-8-5-13-6-10 2-14-2-1-9-4-13-8-5-9-10 3-8 3-13-4-9-2-14 8-5 11-9 2-9 7-11 9 1 14-1 7-7 13-7z"/>
+      <circle cx="50" cy="50" r="27" fill="none" stroke="#5a1822" stroke-width="2.5" opacity=".8"/>
+      <circle cx="50" cy="50" r="27" fill="none" stroke="#e08a95" stroke-width=".8" opacity=".5" transform="translate(-.8 -.8)"/>
+      <text x="50" y="62" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="34" fill="#4e1019" opacity=".9">S</text>
+      <text x="49.2" y="61.2" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="34" fill="#e7a3ab" opacity=".55">S</text>
+    </symbol>
+  </defs>
+</svg>
+
 <section id="gate">
-  <form id="gf" autocomplete="off">
-    <h1>The Study</h1>
-    <div class="orn">✦ ✦ ✦</div>
-    <input id="pw" type="password" placeholder="Passphrase" autocomplete="current-password" required>
-    <label><input id="remember" type="checkbox"> Remember on this device</label>
-    <button type="submit">Enter</button>
-    <div class="msg" id="gmsg"></div>
-  </form>
+  <div class="gbg"></div><div class="gveil"></div>
+  <div class="stage">
+    <h1 class="gtitle">Studiolo Segreto<small>privatissimo</small></h1>
+    <div class="seal">
+      <svg class="wax" aria-hidden="true"><use href="#waxseal"/></svg>
+      <h2>Passphrase</h2>
+      <form id="gf" autocomplete="off">
+        <input id="pw" type="password" aria-label="Passphrase" autocomplete="current-password" required>
+        <button class="btn" type="submit" id="enter">Enter</button>
+      </form>
+      <div class="row"><label><input id="remember" type="checkbox"> Remember this device</label></div>
+      <div class="err" id="gmsg"></div>
+    </div>
+  </div>
 </section>
 
 <div id="study" class="hidden">
-  <header>
-    <button class="lock" id="lock">鍵をかける</button>
-    <h1>The Study</h1>
-    <div class="jp">書斎</div>
-    <div class="built" id="built"></div>
-  </header>
-  <main id="main"></main>
-  <footer>✦</footer>
+  <div class="bg" id="bg"></div><div class="veil"></div>
+  <div class="wrap">
+    <header class="top"><span class="brand">Studiolo <i>Segreto</i></span><button class="link" id="lock">鍵をかける</button></header>
+    <div class="headline">
+      <svg class="wax" aria-hidden="true"><use href="#waxseal"/></svg>
+      <h1>Studiolo Segreto</h1>
+      <div class="jp">秘密の書斎</div>
+      <div class="ornament">✦</div>
+      <p id="built"></p>
+    </div>
+    <div class="doors" id="doors"></div>
+    <div id="main"></div>
+    <footer>Studiolo <i>Segreto</i> · privatissimo</footer>
+  </div>
 </div>
 
 <div id="viewer" class="hidden">
-  <div class="bar"><span id="vtitle"></span><button id="vclose">閉じる</button></div>
+  <div class="bar"><span id="vtitle"></span><button class="btn" id="vclose">閉じる</button></div>
   <iframe id="vframe" title="viewer"></iframe>
 </div>
 <div id="toast"></div>
 
 <script>
 "use strict";
-const SALT = "c4f62c0f508c11fb2a5d793260ae6805", ITER = 600000, STORE = "study_k";
+const SALT = "c4f62c0f508c11fb2a5d793260ae6805", ITER = 600000, STORE = "segreto_k";
 const $ = s => document.querySelector(s);
 const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
 const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join("");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-let K = null, CAT = null, blobUrl = null;
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+let K = null, CAT = null, ART = {}, blobUrl = null;
 
 async function keysFrom(raw) {
   return {
@@ -154,90 +238,96 @@ async function openFile(name) {
   if (!await crypto.subtle.verify("HMAC", K.mac, tag, body)) throw new Error("verify");
   return new Uint8Array(await crypto.subtle.decrypt({name: "AES-CBC", iv: body.slice(0, 16)}, K.enc, body.slice(16)));
 }
+const openJson = async name => JSON.parse(new TextDecoder().decode(await openFile(name)));
 async function unlock(keys) {
   K = keys;
-  CAT = JSON.parse(new TextDecoder().decode(await openFile("catalog.bin")));
+  CAT = await openJson("catalog.bin");
+  try { ART = await openJson("art.bin"); } catch (_) { ART = {}; }
+  if (ART.library) $("#bg").style.backgroundImage = `url("${ART.library}")`;
   $("#gate").classList.add("hidden"); $("#study").classList.remove("hidden");
   render();
 }
 
 $("#gf").addEventListener("submit", async e => {
   e.preventDefault();
-  $("#gmsg").textContent = "…";
+  $("#enter").disabled = true; $("#gmsg").textContent = "";
   try {
     const keys = await derive($("#pw").value);
     await unlock(keys);
     if ($("#remember").checked) localStorage.setItem(STORE, hex(keys.raw));
-    $("#pw").value = ""; $("#gmsg").textContent = "";
+    $("#pw").value = "";
   } catch (err) { K = null; $("#gmsg").textContent = err.message === "verify" ? "Not recognized." : "Could not open (" + err.message + ")."; }
+  $("#enter").disabled = false;
 });
-$("#lock").onclick = () => { localStorage.removeItem(STORE); K = null; CAT = null; $("#main").innerHTML = "";
+$("#lock").onclick = () => { localStorage.removeItem(STORE); K = null; CAT = null; ART = {}; $("#main").innerHTML = ""; $("#doors").innerHTML = ""; $("#bg").style.backgroundImage = "";
   $("#study").classList.add("hidden"); $("#gate").classList.remove("hidden"); };
 
-function toast(s) { const t = $("#toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1600); }
+function toast(s) { const t = $("#toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800); }
 function ago(s) {
   if (!s) return "—";
   const d = new Date(s.replace(" ", "T")), now = new Date();
-  const days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+  const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
   return days <= 0 ? "今日" : days === 1 ? "昨日" : days < 31 ? days + "日前" : s.slice(0, 10);
 }
 const isFresh = s => s && (Date.now() - new Date(s.replace(" ", "T"))) < 3 * 864e5;
-function pathRow(k, p) {
-  return p ? `<div class="path"><span class="k">${k}</span><code>${esc(p)}</code><button class="copy" data-copy="${esc(p)}">写す</button></div>` : "";
-}
-const glyph = {games: "遊", audio: "聴", read: "読"};
+const pathRow = (k, p) => p ? `<div class="path"><span class="k">${k}</span><code>${esc(p)}</code><button class="copy" data-copy="${esc(p)}">写す</button></div>` : "";
+const GLYPH = {games: "遊", audio: "聴", read: "読"};
 
-function card(x) {
-  const meta = [];
-  if (x.version) meta.push(`<b>${esc(x.version)}</b>`);
-  meta.push(`<span class="${isFresh(x.updated) ? "fresh" : ""}">更新 ${esc(ago(x.updated))}${x.updated ? "（" + esc(x.updated) + "）" : ""}</span>`);
-  if (x.files > 1) meta.push(`${x.files} ファイル`);
+function row(x) {
+  const pic = x.section === "games" && ART.hero ? `<img src="${ART.hero}" alt="">` : `<span class="medal">${GLYPH[x.section] || "書"}</span>`;
   let open;
-  if (x.data) open = `<button class="open" data-file="${esc(x.data)}" data-title="${esc(x.title)}">開く</button>`;
-  else if (x.url) open = `<a class="open" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">開く</a>`;
-  else open = `<span class="open off">開く先が未設定</span>`;
-  return `<article class="card${x.pinned ? " pin" : ""}">
-    <div class="head"><div class="em em-${esc(x.section)}">${glyph[x.section] || "書"}</div>
-      <div><h3>${esc(x.title)}</h3><div class="sub">${esc(x.sub)}</div></div></div>
-    <div class="meta">${meta.join("")}</div>
-    ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
-    ${x.master_ok === false ? `<div class="warn">正本が見つかりません（場所が変わった可能性）</div>` : ""}
-    ${open}
-    <div class="paths">${pathRow("正本", x.master)}${pathRow("工房", x.workshop)}${x.drive_folder ? pathRow("ドライブ", x.drive_folder) : ""}</div>
+  if (x.data) open = `<button class="btn" data-file="${esc(x.data)}" data-title="${esc(x.title)}">開く</button>`;
+  else if (x.url) open = `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">開く</a>`;
+  else open = `<span class="btn off">未設定</span>`;
+  return `<article class="lrow${x.pinned ? " pin" : ""}">
+    <div class="pic">${pic}</div>
+    <div class="txt"><h4>${esc(x.title)}</h4><p class="detail">${esc(x.sub)}</p>
+      ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
+      ${x.master_ok === false ? `<div class="warn">正本が見つかりません（場所が変わった可能性）</div>` : ""}
+      <div class="paths">${pathRow("正本", x.master)}${pathRow("工房", x.workshop)}${x.drive_folder ? pathRow("ドライブ", x.drive_folder) : ""}</div></div>
+    <div class="meta">${x.version ? `<span class="ver">${esc(x.version)}</span>` : ""}
+      <span class="${isFresh(x.updated) ? "fresh" : ""}">更新 ${esc(ago(x.updated))}</span>
+      ${x.updated ? `<span style="font-size:12px">${esc(x.updated)}</span>` : ""}
+      ${open}</div>
   </article>`;
 }
+const head = (id, i, en, ja, lead) => `<div class="hall-head" id="${id}"><div class="num">${ROMAN[i]}</div><div class="en">${esc(en)}</div><h2>${esc(ja)}</h2>${lead ? `<p>${esc(lead)}</p>` : ""}</div>`;
 
 function render() {
   const items = CAT.items;
   $("#built").textContent = "目録の作成 " + CAT.built;
-  let h = "";
+  const halls = [];
   const pinned = items.filter(x => x.pinned);
-  if (pinned.length) h += `<h2>いま取り組んでいるもの<span class="en">At the desk</span></h2><p class="lead">机の上に出してあるもの</p><div class="grid">${pinned.map(card).join("")}</div>`;
+  if (pinned.length) halls.push({id: "desk", en: "At the Desk", ja: "机の上", lead: "いま取り組んでいるもの", count: pinned.length,
+    html: `<div class="cards">${pinned.map(row).join("")}</div>`});
 
   const recent = [
-    ...items.filter(x => x.updated).map(x => ({when: x.updated, what: x.title, kind: "書斎の目録"})),
+    ...items.filter(x => x.updated).map(x => ({when: x.updated, what: x.title, kind: "目録"})),
     ...CAT.shelf.flatMap(c => c.rows.filter(r => r.updated).map(r => ({when: r.updated, what: r.name, kind: c.title})))
-  ].sort((a, b) => b.when.localeCompare(a.when)).slice(0, 8);
-  h += `<h2>最近変わったもの<span class="en">Recently changed</span></h2><p class="lead">正本の中でいちばん新しいファイルの時刻で並べています（目録を作った時点）</p>
-    <div class="recent">${recent.map(r => `<div class="row"><span class="when ${isFresh(r.when) ? "fresh" : ""}">${esc(ago(r.when))}</span><span class="what">${esc(r.what)}</span><span class="kind">${esc(r.kind)}</span></div>`).join("")}</div>`;
+  ].sort((a, b) => b.when.localeCompare(a.when)).slice(0, 10);
+  halls.push({id: "recent", en: "Recently Changed", ja: "最近変わったもの", lead: "正本の中でいちばん新しいファイルの時刻の順（目録を作った時点）", count: recent.length,
+    html: `<div class="panel">${recent.map(r => `<div class="rrow"><span class="when ${isFresh(r.when) ? "fresh" : ""}">${esc(ago(r.when))}</span><span class="what">${esc(r.what)}</span><span class="kind">${esc(r.kind)}</span></div>`).join("")}</div>`});
 
   for (const s of CAT.sections) {
     const xs = items.filter(x => x.section === s.id);
     if (!xs.length) continue;
-    h += `<h2>${esc(s.title)}<span class="en">${esc(s.en)}</span></h2><p class="lead">${esc(s.note)}</p><div class="grid">${xs.map(card).join("")}</div>`;
+    halls.push({id: "s-" + s.id, en: s.en, ja: s.title, lead: s.note, count: xs.length, html: `<div class="cards">${xs.map(row).join("")}</div>`});
   }
 
-  h += `<h2>${esc(CAT.shelf_title)}<span class="en">The shelves</span></h2><p class="lead">${esc(CAT.shelf_lead)}</p>`;
-  for (const c of CAT.shelf) {
-    h += `<details class="shelf"><summary>${esc(c.title)}<span>${c.rows.length} 件</span></summary>${c.rows.map(r => `
+  const n = CAT.shelf.reduce((a, c) => a + c.rows.length, 0);
+  halls.push({id: "shelves", en: "The Shelves", ja: CAT.shelf_title, lead: CAT.shelf_lead, count: n,
+    html: CAT.shelf.map(c => `<details class="shelf"><summary>${esc(c.title)}<span>${c.rows.length}</span></summary>${c.rows.map(r => `
       <div class="srow"><div class="n">${esc(r.name)}</div>
-        <div class="m"><span class="${isFresh(r.updated) ? "fresh" : ""}">更新 ${esc(ago(r.updated))}${r.updated ? "（" + esc(r.updated) + "）" : ""}</span>・${r.files} ファイル${r.ok ? "" : "・<span class='warn'>リンク切れ</span>"}</div>
-        ${pathRow("場所", r.path)}</div>`).join("")}</details>`;
-  }
-  $("#main").innerHTML = h;
+        <div class="m"><span class="${isFresh(r.updated) ? "fresh" : ""}">更新 ${esc(ago(r.updated))}${r.updated ? "（" + esc(r.updated) + "）" : ""}</span>・${r.files} ファイル${r.ok ? "" : "・<span class='fresh'>リンク切れ</span>"}</div>
+        ${pathRow("場所", r.path)}</div>`).join("")}</details>`).join("")});
+
+  $("#doors").innerHTML = halls.map((h, i) => `<button class="door" data-go="${h.id}"><div class="num">${ROMAN[i]}</div><h3>${esc(h.en)}</h3><p class="jname">${esc(h.ja)}</p><span class="count">${h.count} items</span></button>`).join("");
+  $("#main").innerHTML = halls.map((h, i) => head(h.id, i, h.en, h.ja, h.lead) + h.html).join("");
 }
 
 document.addEventListener("click", async e => {
+  const g = e.target.closest("[data-go]");
+  if (g) { document.getElementById(g.dataset.go).scrollIntoView({behavior: "smooth"}); return; }
   const c = e.target.closest("[data-copy]");
   if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("場所を写しました（Finder で ⌘⇧G に貼る）"); } catch (_) { toast("写せませんでした"); } return; }
   const f = e.target.closest("[data-file]");
@@ -251,11 +341,6 @@ document.addEventListener("click", async e => {
   }
 });
 $("#vclose").onclick = () => { $("#viewer").classList.add("hidden"); $("#vframe").src = "about:blank"; };
-
-// optional artwork: used only when the files exist
-for (const [v, f] of [["--gate-img", "img/gate.jpg"], ["--banner-img", "img/banner.jpg"]]) {
-  const im = new Image(); im.onload = () => document.documentElement.style.setProperty(v, `url("${f}")`); im.src = f;
-}
 
 (async () => {
   const saved = localStorage.getItem(STORE);
