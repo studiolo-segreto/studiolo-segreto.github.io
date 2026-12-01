@@ -83,6 +83,11 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .door p.jname{margin:0 auto;font:800 clamp(18px,2vw,24px)/1.3 var(--mincho);letter-spacing:.16em;color:var(--parch)}
 .door .count{display:inline-block;margin-top:14px;font:500 12px/1 var(--serif-h);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border-top:1px solid rgba(154,47,63,.6);padding-top:10px}
 
+.back{cursor:pointer;padding:10px 18px;border-radius:24px;border:1px solid var(--gold);background:rgba(10,13,23,.72);color:var(--gold-hi);font:700 15px/1 var(--mincho);letter-spacing:.06em;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.back:hover,.back:focus-visible{background:rgba(154,47,63,.35);border-color:var(--wine-hi);outline:none}
+.hallbar{margin-top:18px}
+.hallbar.end{text-align:center;margin-top:40px}
+#hall .hall-head{margin-top:clamp(14px,3vh,30px)}
 .hall-head{text-align:center;margin:clamp(46px,9vh,86px) 0 clamp(18px,3vh,30px);scroll-margin-top:16px}
 .hall-head .num{font:700 13px/1 var(--serif-h);color:var(--gold);letter-spacing:.34em}
 .hall-head .en{margin-top:8px;font:600 clamp(12px,1.3vw,14px)/1 var(--serif-h);letter-spacing:.28em;text-transform:uppercase;color:var(--wine-hi)}
@@ -189,6 +194,7 @@ footer i{font-style:normal;color:var(--wine-hi)}
   <div class="bg" id="bg"></div><div class="veil"></div>
   <div class="wrap">
     <header class="top"><span class="brand">Studiolo <i>Segreto</i></span><button class="link" id="lock">鍵をかける</button></header>
+    <div id="home">
     <div class="headline">
       <svg class="wax" aria-hidden="true"><use href="#waxseal"/></svg>
       <h1>Studiolo Segreto</h1>
@@ -197,7 +203,12 @@ footer i{font-style:normal;color:var(--wine-hi)}
       <p id="built"></p>
     </div>
     <div class="doors" id="doors"></div>
-    <div id="main"></div>
+    </div>
+    <div id="hall" class="hidden">
+      <div class="hallbar"><button class="back" data-home>← トップへ戻る</button></div>
+      <div id="main"></div>
+      <div class="hallbar end"><button class="back" data-home>← トップへ戻る</button></div>
+    </div>
     <footer>Studiolo <i>Segreto</i> · privatissimo</footer>
   </div>
 </div>
@@ -216,7 +227,7 @@ const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
 const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join("");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
-let K = null, CAT = null, ART = {}, blobUrl = null;
+let K = null, CAT = null, ART = {}, HALLS = [], blobUrl = null;
 
 async function keysFrom(raw) {
   return {
@@ -259,7 +270,7 @@ $("#gf").addEventListener("submit", async e => {
   } catch (err) { K = null; $("#gmsg").textContent = err.message === "verify" ? "Not recognized." : "Could not open (" + err.message + ")."; }
   $("#enter").disabled = false;
 });
-$("#lock").onclick = () => { localStorage.removeItem(STORE); K = null; CAT = null; ART = {}; $("#main").innerHTML = ""; $("#doors").innerHTML = ""; $("#bg").style.backgroundImage = "";
+$("#lock").onclick = () => { localStorage.removeItem(STORE); history.replaceState(null, "", location.pathname); K = null; CAT = null; ART = {}; $("#main").innerHTML = ""; $("#doors").innerHTML = ""; $("#bg").style.backgroundImage = "";
   $("#study").classList.add("hidden"); $("#gate").classList.remove("hidden"); };
 
 function toast(s) { const t = $("#toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800); }
@@ -321,13 +332,31 @@ function render() {
         <div class="m"><span class="${isFresh(r.updated) ? "fresh" : ""}">更新 ${esc(ago(r.updated))}${r.updated ? "（" + esc(r.updated) + "）" : ""}</span>・${r.files} ファイル${r.ok ? "" : "・<span class='fresh'>リンク切れ</span>"}</div>
         ${pathRow("場所", r.path)}</div>`).join("")}</details>`).join("")});
 
+  HALLS = halls;
   $("#doors").innerHTML = halls.map((h, i) => `<button class="door" data-go="${h.id}"><div class="num">${ROMAN[i]}</div><h3>${esc(h.en)}</h3><p class="jname">${esc(h.ja)}</p><span class="count">${h.count} items</span></button>`).join("");
-  $("#main").innerHTML = halls.map((h, i) => head(h.id, i, h.en, h.ja, h.lead) + h.html).join("");
+  route();
 }
+
+// 画面の切り替え: #/ がトップ（扉）、#/棚の名前 がその棚のページ。ブラウザの「戻る」でもトップに戻れる
+function route() {
+  if (!CAT) return;
+  const m = location.hash.match(/^#\/(.+)$/);
+  const i = m ? HALLS.findIndex(h => h.id === decodeURIComponent(m[1])) : -1;
+  if (i >= 0) {
+    const h = HALLS[i];
+    $("#main").innerHTML = head(h.id, i, h.en, h.ja, h.lead) + h.html;
+    $("#home").classList.add("hidden"); $("#hall").classList.remove("hidden");
+  } else {
+    $("#hall").classList.add("hidden"); $("#home").classList.remove("hidden"); $("#main").innerHTML = "";
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
 
 document.addEventListener("click", async e => {
   const g = e.target.closest("[data-go]");
-  if (g) { document.getElementById(g.dataset.go).scrollIntoView({behavior: "smooth"}); return; }
+  if (g) { location.hash = "#/" + g.dataset.go; return; }
+  if (e.target.closest("[data-home]")) { location.hash = "#/"; return; }
   const c = e.target.closest("[data-copy]");
   if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("場所を写しました（Finder で ⌘⇧G に貼る）"); } catch (_) { toast("写せませんでした"); } return; }
   const f = e.target.closest("[data-file]");
