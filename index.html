@@ -15,16 +15,18 @@
   --gold:#d8b26a; --gold-hi:#f3dca2; --gold-lo:#8a6a32;
   --wine:#9a2f3f; --wine-hi:#d4707c; --wine-lo:#5a1822;
   --parch:#efe4c8; --text:#f1e9d6; --muted:#c3b48f;
+  --board:#1d2b24; --chalk:#eef0e6;
   --serif-h:"Cinzel","Trajan Pro",Georgia,serif;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --panel:linear-gradient(180deg,rgba(27,38,72,.9),rgba(10,13,23,.95));
+  --frame:inset 0 0 0 3px rgba(10,13,23,.5),inset 0 0 0 4px rgba(216,178,106,.22),0 12px 28px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--ink);color:var(--text);font-family:var(--serif);-webkit-font-smoothing:antialiased}
-button,input{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
 .hidden{display:none!important}
-
-/* wax seal */
 .wax{display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 
 /* ---------- gate ---------- */
@@ -35,125 +37,221 @@ button,input{font:inherit;color:inherit}
 #gate .gtitle{margin:0 0 40px;text-align:center;font:700 clamp(32px,6vw,66px)/1.08 var(--serif-h);letter-spacing:.08em;color:var(--parch);text-shadow:0 4px 28px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
 #gate .gtitle small{display:block;margin-top:14px;font:italic 600 clamp(16px,1.9vw,22px)/1 var(--serif);letter-spacing:.34em;color:#e8a0aa;text-shadow:0 2px 12px rgba(0,0,0,.95)}
 .seal{position:relative;width:min(420px,calc(100% - 32px));margin:14px auto calc(18px + env(safe-area-inset-bottom));
-  padding:40px 20px 16px;border:1px solid var(--gold-lo);border-radius:6px;
-  background:linear-gradient(180deg,rgba(28,14,24,.93),rgba(10,13,23,.95));
+  padding:40px 20px 16px;border:1px solid var(--gold-lo);border-radius:6px;background:linear-gradient(180deg,rgba(28,14,24,.93),rgba(10,13,23,.95));
   box-shadow:0 0 0 4px rgba(10,13,23,.6),0 0 0 5px rgba(154,47,63,.55),0 0 0 8px rgba(10,13,23,.5),0 0 0 9px rgba(216,178,106,.3),0 18px 50px rgba(0,0,0,.6)}
 .seal .wax{position:absolute;left:50%;top:-30px;width:60px;height:60px;transform:translateX(-50%)}
 .seal h2{margin:0 0 12px;text-align:center;font:600 13px/1 var(--serif-h);letter-spacing:.32em;color:var(--gold-hi);text-transform:uppercase}
 .seal form{display:flex;gap:8px}
-.seal input[type=password]{flex:1;min-width:0;padding:10px 12px;border-radius:4px;border:1px solid var(--gold-lo);
-  background:rgba(239,228,200,.06);color:var(--parch);font-size:18px;letter-spacing:.08em;outline:none}
+.seal input[type=password]{flex:1;min-width:0;padding:10px 12px;border-radius:4px;border:1px solid var(--gold-lo);background:rgba(239,228,200,.06);color:var(--parch);font-size:18px;letter-spacing:.08em;outline:none}
 .seal input[type=password]:focus{border-color:var(--wine-hi);box-shadow:0 0 0 2px rgba(212,112,124,.3)}
-.btn{cursor:pointer;padding:10px 18px;border-radius:4px;border:1px solid var(--gold);text-decoration:none;display:inline-block;
-  background:linear-gradient(180deg,#e6c47c,#a67d3c);color:#1a1206;font:700 13px/1 var(--serif-h);letter-spacing:.16em;text-transform:uppercase}
-.btn:hover{filter:brightness(1.08)}
-.btn:disabled{opacity:.6;cursor:wait}
 .seal .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:15px;color:var(--muted)}
 .seal label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .seal input[type=checkbox]{accent-color:var(--wine)}
 .seal .err{min-height:1.2em;color:#f0a58a;font-style:italic}
 
-/* ---------- study ---------- */
+.btn{cursor:pointer;padding:10px 18px;min-height:40px;border-radius:4px;border:1px solid var(--gold);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(180deg,#e6c47c,#a67d3c);color:#1a1206;font:700 13px/1 var(--serif-h);letter-spacing:.14em;white-space:nowrap}
+.btn.ja{font:700 14px/1 var(--mincho);letter-spacing:.08em}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:rgba(10,13,23,.6);color:var(--gold-hi);border-color:var(--gold-lo)}
+.btn.ghost:hover{border-color:var(--gold);filter:none;background:rgba(216,178,106,.12)}
+.btn.off{background:rgba(195,180,143,.12);border-color:var(--gold-lo);color:var(--muted);pointer-events:none}
+
+/* ---------- study frame ---------- */
 #study .bg{position:fixed;inset:0;background:center/cover;transform:scale(1.02)}
-#study .veil{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(10,13,23,.1),rgba(10,13,23,.72) 80%),linear-gradient(180deg,rgba(10,13,23,.55),rgba(10,13,23,.35) 30%,rgba(10,13,23,.88))}
-.wrap{position:relative;max-width:1180px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 16px calc(50px + env(safe-area-inset-bottom))}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font:700 clamp(14px,2vw,18px)/1 var(--serif-h);letter-spacing:.22em;color:var(--gold-hi);text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#study .veil{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(10,13,23,.1),rgba(10,13,23,.72) 80%),linear-gradient(180deg,rgba(10,13,23,.55),rgba(10,13,23,.35) 30%,rgba(10,13,23,.9))}
+.wrap{position:relative;max-width:1120px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(50px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.brand{cursor:pointer;background:none;border:0;padding:0;font:700 clamp(14px,2vw,17px)/1 var(--serif-h);letter-spacing:.22em;color:var(--gold-hi);text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .brand i{font-style:normal;color:var(--wine-hi)}
-.link{background:none;border:0;cursor:pointer;color:var(--muted);font:500 13px/1 var(--serif-h);letter-spacing:.14em;text-transform:uppercase;padding:6px 0}
+.link{background:none;border:0;cursor:pointer;color:var(--muted);font:500 13px/1 var(--mincho);letter-spacing:.1em;padding:10px 0}
 .link:hover{color:var(--gold-hi)}
-.headline{text-align:center;margin:clamp(26px,7vh,70px) 0 8px}
-.headline .wax{width:74px;height:74px;margin:0 auto 14px}
-.headline h1{margin:0;font:700 clamp(30px,5.6vw,60px)/1.08 var(--serif-h);letter-spacing:.08em;color:var(--parch);text-shadow:0 4px 24px rgba(0,0,0,.85)}
-.headline .jp{margin:10px 0 0;font:700 clamp(15px,1.8vw,19px)/1.4 var(--mincho);letter-spacing:.5em;color:var(--wine-hi);text-shadow:0 2px 10px rgba(0,0,0,.9)}
-.headline p{margin:14px auto 0;display:inline-block;padding:3px 16px;background:rgba(10,13,23,.45);border-radius:20px;max-width:640px;font:500 clamp(13px,1.6vw,16px)/1.6 var(--mincho);color:var(--muted);text-shadow:0 2px 10px rgba(0,0,0,.9)}
-.ornament{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--wine-hi);margin:14px 0 4px;font-size:12px}
+.ornament{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--wine-hi);font-size:12px}
 .ornament:before,.ornament:after{content:"";height:1px;width:min(160px,22vw);background:linear-gradient(90deg,transparent,var(--gold))}
 .ornament:after{transform:scaleX(-1)}
+footer{text-align:center;margin-top:60px;font:500 12px/1 var(--serif-h);letter-spacing:.4em;color:var(--muted);text-transform:uppercase}
+footer i{font-style:normal;color:var(--wine-hi)}
 
-.doors{--gap:clamp(12px,1.8vw,22px);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);margin-top:clamp(24px,5vh,48px)}
-.doors > .door{flex:0 1 calc((100% - 2 * var(--gap)) / 3);min-width:0}
-.door{position:relative;cursor:pointer;text-align:center;padding:30px 18px 22px;border:1px solid rgba(216,178,106,.55);border-radius:140px 140px 6px 6px;
-  background:linear-gradient(180deg,rgba(27,38,72,.8),rgba(10,13,23,.92));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-  box-shadow:inset 0 0 0 5px rgba(10,13,23,.55),inset 0 0 0 6px rgba(154,47,63,.5),0 20px 40px rgba(0,0,0,.45);
-  transition:transform .25s ease,box-shadow .25s ease;color:var(--text)}
-.door:hover,.door:focus-visible{transform:translateY(-4px);box-shadow:inset 0 0 0 5px rgba(10,13,23,.55),inset 0 0 0 6px rgba(212,112,124,.7),0 26px 50px rgba(0,0,0,.55),0 0 34px rgba(216,178,106,.2);outline:none}
-.door .num{font:700 14px/1 var(--serif-h);color:var(--gold);letter-spacing:.3em;margin-top:6px}
-.door h3{margin:12px 0 8px;font:700 clamp(16px,1.8vw,21px)/1.2 var(--serif-h);letter-spacing:.08em;color:var(--gold-hi)}
-.door p.jname{margin:0 auto;font:800 clamp(18px,2vw,24px)/1.3 var(--mincho);letter-spacing:.16em;color:var(--parch)}
-.door .count{display:inline-block;margin-top:14px;font:500 12px/1 var(--serif-h);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border-top:1px solid rgba(154,47,63,.6);padding-top:10px}
+/* home */
+.headline{text-align:center;margin:clamp(20px,5vh,54px) 0 6px}
+.headline .wax{width:70px;height:70px;margin:0 auto 12px}
+.headline h1{margin:0;font:700 clamp(30px,5.6vw,58px)/1.08 var(--serif-h);letter-spacing:.08em;color:var(--parch);text-shadow:0 4px 24px rgba(0,0,0,.85)}
+.headline .jp{margin:10px 0 14px;font:700 clamp(15px,1.8vw,19px)/1.4 var(--mincho);letter-spacing:.5em;color:var(--wine-hi);text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.doors{--gap:clamp(12px,1.8vw,22px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(22px,4vh,40px)}
+.door{position:relative;cursor:pointer;text-align:center;padding:30px 16px 20px;border:1px solid rgba(216,178,106,.55);border-radius:140px 140px 6px 6px;
+  background:linear-gradient(180deg,rgba(27,38,72,.82),rgba(10,13,23,.93));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  box-shadow:inset 0 0 0 5px rgba(10,13,23,.55),inset 0 0 0 6px rgba(154,47,63,.5),0 20px 40px rgba(0,0,0,.45);transition:transform .25s ease,box-shadow .25s ease;color:var(--text)}
+.door:hover,.door:focus-visible{transform:translateY(-4px);box-shadow:inset 0 0 0 5px rgba(10,13,23,.55),inset 0 0 0 6px rgba(212,112,124,.75),0 26px 50px rgba(0,0,0,.55),0 0 34px rgba(216,178,106,.2);outline:none}
+.door .num{font:700 14px/1 var(--serif-h);color:var(--gold);letter-spacing:.3em;margin-top:4px}
+.door h3{margin:12px 0 8px;font:700 clamp(14px,1.6vw,19px)/1.25 var(--serif-h);letter-spacing:.06em;color:var(--gold-hi)}
+.door p.jname{margin:0 auto;font:800 clamp(17px,2vw,23px)/1.35 var(--mincho);letter-spacing:.12em;color:var(--parch)}
+.door .count{display:inline-block;margin-top:12px;font:500 12px/1.4 var(--mincho);letter-spacing:.12em;color:var(--muted);border-top:1px solid rgba(154,47,63,.6);padding-top:9px}
+.door .new{position:absolute;top:14px;right:18px;padding:3px 8px;border-radius:10px;background:var(--wine);color:#fff3f4;font:700 11px/1 var(--mincho);letter-spacing:.1em}
+.index-head{margin:clamp(34px,6vh,54px) 0 14px;font:600 12px/1 var(--serif-h);letter-spacing:.3em;text-transform:uppercase}
+.plaques{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto}
+.plaque{cursor:pointer;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px;border:1px solid var(--gold-lo);border-radius:6px;background:var(--panel);box-shadow:var(--frame);color:var(--text)}
+.plaque:hover,.plaque:focus-visible{border-color:var(--gold);outline:none}
+.plaque .pn{font:700 13px/1 var(--serif-h);color:var(--wine-hi);letter-spacing:.2em}
+.plaque b{display:block;font:800 16px/1.3 var(--mincho);color:var(--parch);letter-spacing:.06em}
+.plaque span.s{display:block;margin-top:3px;font:500 12px/1.4 var(--mincho);color:var(--muted)}
 
-.back{cursor:pointer;padding:10px 18px;border-radius:24px;border:1px solid var(--gold);background:rgba(10,13,23,.72);color:var(--gold-hi);font:700 15px/1 var(--mincho);letter-spacing:.06em;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.45)}
-.back:hover,.back:focus-visible{background:rgba(154,47,63,.35);border-color:var(--wine-hi);outline:none}
-.hallbar{margin-top:18px}
+/* hall */
+.hallbar{margin-top:16px}
 .hallbar.end{text-align:center;margin-top:40px}
-#hall .hall-head{margin-top:clamp(14px,3vh,30px)}
-.hall-head{text-align:center;margin:clamp(46px,9vh,86px) 0 clamp(18px,3vh,30px);scroll-margin-top:16px}
+.back{cursor:pointer;min-height:42px;padding:10px 18px;border-radius:24px;border:1px solid var(--gold);background:rgba(10,13,23,.75);color:var(--gold-hi);font:700 15px/1 var(--mincho);letter-spacing:.06em;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.back:hover,.back:focus-visible{background:rgba(154,47,63,.35);border-color:var(--wine-hi);outline:none}
+.hall-head{text-align:center;margin:clamp(12px,3vh,28px) 0 clamp(18px,3vh,28px)}
 .hall-head .num{font:700 13px/1 var(--serif-h);color:var(--gold);letter-spacing:.34em}
-.hall-head .en{margin-top:8px;font:600 clamp(12px,1.3vw,14px)/1 var(--serif-h);letter-spacing:.28em;text-transform:uppercase;color:var(--wine-hi)}
-.hall-head h2{margin:10px 0 10px;font:800 clamp(26px,4vw,42px)/1.2 var(--mincho);letter-spacing:.12em;color:var(--parch);text-shadow:0 4px 24px rgba(0,0,0,.85)}
-.hall-head p{margin:0 auto;display:inline-block;padding:4px 16px;background:rgba(10,13,23,.5);border-radius:20px;max-width:680px;font:500 clamp(13px,1.6vw,16px)/1.6 var(--mincho);color:var(--muted)}
+.hall-head .en{margin-top:8px;font:600 clamp(12px,1.3vw,14px)/1 var(--serif-h);letter-spacing:.26em;text-transform:uppercase;color:var(--wine-hi)}
+.hall-head h2{margin:10px 0 10px;font:800 clamp(26px,4vw,40px)/1.25 var(--mincho);letter-spacing:.1em;color:var(--parch);text-shadow:0 4px 24px rgba(0,0,0,.85)}
+.hall-head p{margin:0 auto;display:inline-block;padding:5px 16px;background:rgba(10,13,23,.6);border-radius:18px;max-width:700px;font:500 clamp(13px,1.6vw,15px)/1.7 var(--mincho);color:var(--text)}
+.sub-h{max-width:1000px;margin:34px auto 12px;font:800 18px/1.4 var(--mincho);letter-spacing:.1em;color:var(--gold-hi);text-align:center}
+.sub-h:before,.sub-h:after{content:"✦";margin:0 12px;font-size:.6em;vertical-align:middle;color:var(--wine-hi)}
+.box{max-width:1000px;margin:0 auto;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;background:var(--panel);box-shadow:var(--frame)}
+.note{max-width:1000px;margin:14px auto 0;padding:8px 14px;border-left:2px solid var(--wine);background:rgba(10,13,23,.6);font:500 13px/1.7 var(--mincho);color:var(--muted)}
+.fresh{color:var(--wine-hi)!important}
 
-.cards{display:flex;flex-direction:column;gap:14px;max-width:1040px;margin:0 auto}
-.lrow{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:stretch;gap:0 22px;min-height:150px;
-  color:var(--text);padding:0 24px 0 0;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;
-  background:linear-gradient(90deg,rgba(31,43,82,.92),rgba(14,19,38,.94) 40%,rgba(10,13,23,.95));
-  box-shadow:inset 0 0 0 3px rgba(10,13,23,.5),inset 0 0 0 4px rgba(216,178,106,.22),0 12px 28px rgba(0,0,0,.45)}
-.lrow.pin{border-left:3px solid var(--wine)}
-.lrow .pic{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,rgba(243,220,162,.25),transparent 65%)}
-.lrow .pic img{position:absolute;left:50%;top:10px;height:175%;max-width:none;transform:translateX(-50%);transform-origin:50% 0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
-.lrow .pic .medal{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;display:grid;place-items:center;
-  border:1px solid var(--gold);box-shadow:inset 0 0 0 4px rgba(10,13,23,.6),inset 0 0 0 5px rgba(154,47,63,.7),0 8px 18px rgba(0,0,0,.6);
-  background:radial-gradient(circle at 40% 35%,#26345f,#0d1222);font:800 34px/1 var(--mincho);color:var(--gold-hi)}
-.lrow .txt{align-self:center;padding:18px 0;min-width:0}
-.lrow h4{margin:0;font:800 clamp(19px,2.1vw,25px)/1.3 var(--mincho);letter-spacing:.04em;color:var(--parch)}
-.lrow .detail{margin:6px 0 0;font:500 clamp(13px,1.4vw,15px)/1.65 var(--mincho);color:var(--muted)}
-.lrow .note{margin:8px 0 0;padding:4px 10px;border-left:2px solid var(--wine);background:rgba(154,47,63,.14);font:500 13px/1.6 var(--mincho);color:var(--text)}
-.lrow .warn{margin-top:6px;font:700 13px/1.5 var(--mincho);color:#f0a58a}
-.paths{margin-top:10px;display:grid;gap:4px}
+/* where (paths) */
+details.where{margin-top:10px}
+details.where summary{cursor:pointer;display:inline-block;font:600 12px/1 var(--mincho);color:var(--gold);letter-spacing:.08em;padding:6px 0;list-style:none}
+details.where summary::-webkit-details-marker{display:none}
+details.where summary:before{content:"▸ "}
+details.where[open] summary:before{content:"▾ "}
+.paths{display:grid;gap:5px;margin-top:4px}
 .path{display:flex;gap:8px;align-items:baseline;min-width:0;font:500 12px/1.5 var(--mincho)}
 .path .k{flex:0 0 3.6em;color:var(--gold)}
 .path code{flex:1;min-width:0;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,Menlo,monospace;color:var(--muted)}
-.copy{flex:none;cursor:pointer;background:rgba(10,13,23,.6);border:1px solid var(--gold-lo);border-radius:3px;color:var(--gold-hi);font:600 11px/1 var(--mincho);padding:3px 8px}
+.copy{flex:none;cursor:pointer;background:rgba(10,13,23,.6);border:1px solid var(--gold-lo);border-radius:3px;color:var(--gold-hi);font:600 11px/1 var(--mincho);padding:5px 9px}
 .copy:hover{border-color:var(--gold)}
-.lrow .meta{align-self:center;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:600 14px/1.5 var(--mincho);color:var(--muted);white-space:nowrap}
-.lrow .meta .ver{font:700 16px/1 var(--mincho);color:var(--gold-hi)}
-.fresh{color:var(--wine-hi)!important}
-.btn.off{background:rgba(195,180,143,.15);border-color:var(--gold-lo);color:var(--muted);pointer-events:none}
 
-.panel{max-width:1040px;margin:0 auto;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(27,38,72,.9),rgba(10,13,23,.95));box-shadow:inset 0 0 0 3px rgba(10,13,23,.5),inset 0 0 0 4px rgba(216,178,106,.22),0 12px 28px rgba(0,0,0,.45)}
-.rrow{display:flex;gap:16px;align-items:baseline;padding:11px 20px;border-top:1px solid rgba(216,178,106,.18);font:500 15px/1.5 var(--mincho)}
+/* item card */
+.cards{display:flex;flex-direction:column;gap:14px;max-width:1000px;margin:0 auto}
+.lrow{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:0 22px;min-height:150px;padding:0 24px 0 0;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(31,43,82,.92),rgba(14,19,38,.94) 40%,rgba(10,13,23,.95));box-shadow:var(--frame)}
+.lrow .pic{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,rgba(243,220,162,.25),transparent 65%)}
+.lrow .pic img{position:absolute;left:50%;top:10px;height:175%;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.medal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--gold);
+  box-shadow:inset 0 0 0 4px rgba(10,13,23,.6),inset 0 0 0 5px rgba(154,47,63,.7),0 8px 18px rgba(0,0,0,.6);background:radial-gradient(circle at 40% 35%,#26345f,#0d1222);font:800 28px/1 var(--mincho);color:var(--gold-hi)}
+.lrow .pic .medal{position:absolute;left:50%;top:50%;margin:-36px 0 0 -36px}
+.lrow .txt{align-self:center;padding:18px 0;min-width:0}
+.lrow h4{margin:0;font:800 clamp(19px,2.1vw,24px)/1.35 var(--mincho);letter-spacing:.04em;color:var(--parch)}
+.lrow .detail{margin:6px 0 0;font:500 clamp(13px,1.4vw,15px)/1.7 var(--mincho);color:var(--muted)}
+.lrow .inote{margin:8px 0 0;padding:4px 10px;border-left:2px solid var(--wine);background:rgba(154,47,63,.14);font:500 13px/1.6 var(--mincho)}
+.lrow .warn{margin-top:6px;font:700 13px/1.5 var(--mincho);color:#f0a58a}
+.lrow .meta{align-self:center;display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;font:600 14px/1.4 var(--mincho);color:var(--muted);white-space:nowrap}
+.lrow .meta .ver{font:700 17px/1 var(--mincho);color:var(--gold-hi)}
+.lrow .meta small{font-size:12px}
+
+/* audio */
+.player{position:sticky;top:8px;z-index:5;max-width:1000px;margin:0 auto 16px;padding:16px 18px;border:1px solid var(--gold);border-radius:8px;
+  background:linear-gradient(180deg,rgba(40,18,30,.97),rgba(10,13,23,.98));box-shadow:0 0 0 4px rgba(10,13,23,.6),0 0 0 5px rgba(154,47,63,.6),0 16px 36px rgba(0,0,0,.6)}
+.player .now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.player .now b{font:800 22px/1.2 var(--mincho);color:var(--gold-hi)}
+.player .now span{font:700 16px/1.4 var(--mincho);color:var(--parch)}
+.player .state{min-height:1.3em;margin-top:4px;font:500 13px/1.5 var(--mincho);color:var(--wine-hi)}
+.player audio{width:100%;margin:8px 0 4px}
+.player .ctl{display:flex;gap:8px;flex-wrap:wrap}
+.player .ctl .btn{flex:1 1 auto}
+.player select{min-height:40px;padding:0 10px;border-radius:4px;border:1px solid var(--gold-lo);background:rgba(10,13,23,.7);color:var(--gold-hi);font:700 14px/1 var(--mincho)}
+.player select option{background:#121a33}
+.btn.on{background:rgba(154,47,63,.45);border-color:var(--wine-hi);color:#fff}
+.tracks{list-style:none;margin:0;padding:0}
+.tracks li{display:flex;align-items:baseline;gap:14px;padding:12px 18px;border-top:1px solid rgba(216,178,106,.16);cursor:pointer;font:500 15px/1.5 var(--mincho)}
+.tracks li:first-child{border-top:0}
+.tracks li:hover{background:rgba(216,178,106,.07)}
+.tracks li .no{flex:0 0 5em;font-weight:800;color:var(--gold)}
+.tracks li .nm{flex:1;min-width:0;color:var(--parch)}
+.tracks li .du{flex:none;color:var(--muted);font-size:13px}
+.tracks li.cur{background:rgba(154,47,63,.28)}
+.tracks li.cur .no:before{content:"▶ ";color:var(--wine-hi)}
+
+/* genten */
+.grow{padding:16px 20px;border-top:1px solid rgba(216,178,106,.16)}
+.grow:first-child{border-top:0}
+.grow h4{margin:0;font:800 18px/1.4 var(--mincho);color:var(--parch);letter-spacing:.04em}
+.grow .formal{margin:3px 0 10px;font:500 13px/1.6 var(--mincho);color:var(--muted)}
+.grow .grp{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.grow .grp.en .btn{background:rgba(10,13,23,.55);color:var(--muted);border-color:rgba(138,106,50,.6);font-weight:600}
+.grow .meta{font:500 12px/1.5 var(--mincho);color:var(--muted)}
+
+/* kenja */
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin:0 auto}
+.board{cursor:pointer;text-align:left;position:relative;padding:20px 18px 40px;min-height:150px;border-radius:6px;border:8px solid #5b3d22;
+  background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.07),transparent 60%),var(--board);box-shadow:inset 0 0 30px rgba(0,0,0,.55),0 0 0 1px var(--gold-lo),0 14px 30px rgba(0,0,0,.5);color:var(--chalk);transition:transform .2s ease}
+.board:hover,.board:focus-visible{transform:translateY(-3px);outline:none;box-shadow:inset 0 0 30px rgba(0,0,0,.55),0 0 0 1px var(--gold),0 18px 36px rgba(0,0,0,.6)}
+.board .bn{font:700 12px/1 var(--serif-h);letter-spacing:.24em;color:rgba(238,240,230,.6)}
+.board h4{margin:10px 0 6px;font:800 19px/1.35 var(--mincho);letter-spacing:.04em;color:var(--chalk)}
+.board p{margin:0;font:500 13px/1.6 var(--mincho);color:rgba(238,240,230,.72)}
+.board .go{position:absolute;right:14px;bottom:12px;font:700 12px/1 var(--mincho);color:#f3dca2}
+.board.missing{opacity:.45;pointer-events:none}
+
+/* media */
+.series{max-width:1000px;margin:0 auto 26px;padding:18px 18px 20px;border:1px solid var(--gold-lo);border-radius:8px;background:var(--panel);box-shadow:var(--frame)}
+.series h3{margin:0;font:800 21px/1.4 var(--mincho);color:var(--gold-hi);letter-spacing:.06em}
+.series .desc{margin:4px 0 12px;font:500 13px/1.6 var(--mincho);color:var(--muted)}
+.series .ls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vid{display:block;text-decoration:none;color:var(--text);border-radius:4px;overflow:hidden;background:rgba(10,13,23,.6);border:1px solid rgba(216,178,106,.2)}
+.vid:hover{border-color:var(--gold)}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
+.vid span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:6px 8px 8px;font:500 12px/1.5 var(--mincho)}
+.more{display:block;margin:14px auto 0}
+
+/* links */
+.pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto}
+.lk{display:flex;align-items:center;gap:12px;padding:12px 16px;text-decoration:none;color:var(--text);border-top:1px solid rgba(216,178,106,.16);min-height:56px}
+.lk:hover{background:rgba(216,178,106,.07)}
+.box .lk:first-child{border-top:0}
+.lk img,.lk .ic{width:32px;height:32px;flex:none;border-radius:6px;background:#fff;object-fit:contain}
+.lk .ic{display:grid;place-items:center;background:var(--navy2);color:var(--gold-hi);font:800 15px/1 var(--mincho)}
+.lk b{display:block;font:700 15px/1.4 var(--mincho);color:var(--parch)}
+.lk small{display:block;font:500 12px/1.4 var(--mincho);color:var(--muted)}
+.lk .arrow{margin-left:auto;color:var(--gold);font-size:13px}
+.pins .lk{border:1px solid var(--gold);border-radius:8px;background:var(--panel);box-shadow:var(--frame);padding:16px}
+.pins .lk img,.pins .lk .ic{width:40px;height:40px}
+
+/* recent / shelves */
+.rrow{display:flex;gap:16px;align-items:baseline;padding:12px 20px;border-top:1px solid rgba(216,178,106,.16);font:500 15px/1.5 var(--mincho)}
 .rrow:first-child{border-top:0}
 .rrow .when{flex:0 0 7em;color:var(--muted);font-size:13px;white-space:nowrap}
 .rrow .what{flex:1;min-width:0;color:var(--parch)}
 .rrow .kind{color:var(--gold);font-size:12px}
-details.shelf{max-width:1040px;margin:0 auto 10px;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;background:linear-gradient(180deg,rgba(27,38,72,.88),rgba(10,13,23,.95))}
-details.shelf summary{cursor:pointer;padding:14px 20px;font:800 17px/1.4 var(--mincho);letter-spacing:.08em;color:var(--gold-hi);list-style:none}
+details.shelf{max-width:1000px;margin:0 auto 10px;border:1px solid var(--gold-lo);border-radius:8px;overflow:hidden;background:var(--panel)}
+details.shelf summary{cursor:pointer;padding:15px 20px;font:800 17px/1.4 var(--mincho);letter-spacing:.06em;color:var(--gold-hi);list-style:none}
 details.shelf summary::-webkit-details-marker{display:none}
 details.shelf summary:before{content:"✦";margin-right:12px;font-size:.6em;vertical-align:middle;color:var(--wine-hi)}
-details.shelf summary span{margin-left:10px;font:500 12px/1 var(--serif-h);letter-spacing:.2em;color:var(--muted)}
-.srow{padding:11px 20px;border-top:1px solid rgba(216,178,106,.18);display:grid;gap:4px}
+details.shelf summary span{margin-left:10px;font:500 12px/1 var(--mincho);color:var(--muted)}
+.srow{padding:12px 20px;border-top:1px solid rgba(216,178,106,.16);display:grid;gap:4px}
 .srow .n{font:700 15px/1.5 var(--mincho);color:var(--parch)}
 .srow .m{font:500 12px/1.5 var(--mincho);color:var(--muted)}
 
-footer{text-align:center;margin-top:60px;font:500 12px/1 var(--serif-h);letter-spacing:.4em;color:var(--muted);text-transform:uppercase}
-footer i{font-style:normal;color:var(--wine-hi)}
-
 #viewer{position:fixed;inset:0;z-index:20;background:var(--ink);display:flex;flex-direction:column}
-#viewer .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--gold-lo);font:700 15px/1.3 var(--mincho);color:var(--parch)}
+#viewer .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px calc(8px) 14px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid var(--gold-lo);font:700 15px/1.3 var(--mincho);color:var(--parch)}
 #viewer iframe{flex:1;border:0;width:100%;background:#fff}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;padding:8px 16px;border:1px solid var(--gold-lo);border-radius:4px;background:rgba(10,13,23,.95);color:var(--parch);font:500 13px/1.4 var(--mincho);opacity:0;transition:opacity .2s;pointer-events:none}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;max-width:90vw;padding:9px 16px;border:1px solid var(--gold-lo);border-radius:4px;background:rgba(10,13,23,.96);color:var(--parch);font:500 13px/1.4 var(--mincho);opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 
-@media (max-width:760px){
-  .doors > .door{flex-basis:calc((100% - var(--gap)) / 2)}
-  .door{padding:24px 12px 18px}
-  .lrow{grid-template-columns:92px minmax(0,1fr);gap:0 12px;padding:0 12px 0 0;min-height:128px}
-  .lrow .meta{grid-column:2;align-items:flex-start;text-align:left;padding-bottom:16px;white-space:normal}
+@media (max-width:860px){
+  .vids{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .boards,.pins{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .door{padding:24px 10px 16px}
+  .door .new{top:10px;right:10px}
+  .plaques{grid-template-columns:1fr}
+  .lrow{grid-template-columns:86px minmax(0,1fr);gap:0 12px;padding:0 14px 0 0;min-height:120px}
   .lrow .pic{grid-row:span 2}
-  .lrow .pic .medal{width:60px;height:60px;margin:-30px 0 0 -30px;font-size:24px}
-  .rrow{padding:10px 14px;gap:10px}
+  .lrow .pic .medal{width:56px;height:56px;margin:-28px 0 0 -28px;font-size:22px}
+  .lrow .meta{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left;padding-bottom:16px;white-space:normal;gap:8px 12px}
+  .boards,.pins{grid-template-columns:1fr}
+  .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .player{position:static;padding:12px}
+  .player .now b{font-size:19px}
+  .tracks li{padding:12px 14px;gap:10px}
+  .tracks li .no{flex-basis:4.2em}
+  .rrow{padding:11px 14px;gap:10px}
   .rrow .kind{display:none}
 }
 </style>
@@ -193,16 +291,18 @@ footer i{font-style:normal;color:var(--wine-hi)}
 <div id="study" class="hidden">
   <div class="bg" id="bg"></div><div class="veil"></div>
   <div class="wrap">
-    <header class="top"><span class="brand">Studiolo <i>Segreto</i></span><button class="link" id="lock">鍵をかける</button></header>
+    <header class="top"><button class="brand" data-home>Studiolo <i>Segreto</i></button><button class="link" id="lock">鍵をかける</button></header>
     <div id="home">
-    <div class="headline">
-      <svg class="wax" aria-hidden="true"><use href="#waxseal"/></svg>
-      <h1>Studiolo Segreto</h1>
-      <div class="jp">秘密の書斎</div>
-      <div class="ornament">✦</div>
-      <p id="built"></p>
-    </div>
-    <div class="doors" id="doors"></div>
+      <div class="headline">
+        <svg class="wax" aria-hidden="true"><use href="#waxseal"/></svg>
+        <h1>Studiolo Segreto</h1>
+        <div class="jp">秘密の書斎</div>
+        <div class="ornament">✦</div>
+      </div>
+      <div class="doors" id="doors"></div>
+      <div class="ornament index-head">Index · 書斎の索引</div>
+      <div class="plaques" id="plaques"></div>
+      <p style="text-align:center;margin:18px 0 0;font:500 12px/1.5 var(--mincho);color:var(--muted)" id="built"></p>
     </div>
     <div id="hall" class="hidden">
       <div class="hallbar"><button class="back" data-home>← トップへ戻る</button></div>
@@ -214,27 +314,27 @@ footer i{font-style:normal;color:var(--wine-hi)}
 </div>
 
 <div id="viewer" class="hidden">
-  <div class="bar"><span id="vtitle"></span><button class="btn" id="vclose">閉じる</button></div>
+  <div class="bar"><span id="vtitle"></span><button class="btn ja" id="vclose">閉じる</button></div>
   <iframe id="vframe" title="viewer"></iframe>
 </div>
 <div id="toast"></div>
 
 <script>
 "use strict";
-const SALT = "c4f62c0f508c11fb2a5d793260ae6805", ITER = 600000, STORE = "segreto_k";
+const SALT = "c4f62c0f508c11fb2a5d793260ae6805", ITER = 600000, STORE = "segreto_k", POS = "segreto_audio";
 const $ = s => document.querySelector(s);
 const unhex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
 const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, "0")).join("");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
-let K = null, CAT = null, ART = {}, HALLS = [], blobUrl = null;
+const PHONE = matchMedia("(max-width:700px)").matches || matchMedia("(pointer:coarse)").matches;
+let K = null, CAT = null, ART = {}, blobUrl = null;
 
+/* ---------- crypto ---------- */
 async function keysFrom(raw) {
-  return {
-    raw,
+  return {raw,
     enc: await crypto.subtle.importKey("raw", raw.slice(0, 32), "AES-CBC", false, ["decrypt"]),
-    mac: await crypto.subtle.importKey("raw", raw.slice(32), {name: "HMAC", hash: "SHA-256"}, false, ["verify"])
-  };
+    mac: await crypto.subtle.importKey("raw", raw.slice(32), {name: "HMAC", hash: "SHA-256"}, false, ["verify"])};
 }
 async function derive(pw) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
@@ -250,15 +350,15 @@ async function openFile(name) {
   return new Uint8Array(await crypto.subtle.decrypt({name: "AES-CBC", iv: body.slice(0, 16)}, K.enc, body.slice(16)));
 }
 const openJson = async name => JSON.parse(new TextDecoder().decode(await openFile(name)));
+
 async function unlock(keys) {
   K = keys;
   CAT = await openJson("catalog.bin");
   try { ART = await openJson("art.bin"); } catch (_) { ART = {}; }
   if (ART.library) $("#bg").style.backgroundImage = `url("${ART.library}")`;
   $("#gate").classList.add("hidden"); $("#study").classList.remove("hidden");
-  render();
+  renderHome(); route();
 }
-
 $("#gf").addEventListener("submit", async e => {
   e.preventDefault();
   $("#enter").disabled = true; $("#gmsg").textContent = "";
@@ -270,10 +370,15 @@ $("#gf").addEventListener("submit", async e => {
   } catch (err) { K = null; $("#gmsg").textContent = err.message === "verify" ? "Not recognized." : "Could not open (" + err.message + ")."; }
   $("#enter").disabled = false;
 });
-$("#lock").onclick = () => { localStorage.removeItem(STORE); history.replaceState(null, "", location.pathname); K = null; CAT = null; ART = {}; $("#main").innerHTML = ""; $("#doors").innerHTML = ""; $("#bg").style.backgroundImage = "";
-  $("#study").classList.add("hidden"); $("#gate").classList.remove("hidden"); };
+$("#lock").onclick = () => {
+  localStorage.removeItem(STORE); history.replaceState(null, "", location.pathname);
+  Player.stop(); K = null; CAT = null; ART = {};
+  $("#main").innerHTML = ""; $("#doors").innerHTML = ""; $("#plaques").innerHTML = ""; $("#bg").style.backgroundImage = "";
+  $("#study").classList.add("hidden"); $("#gate").classList.remove("hidden");
+};
 
-function toast(s) { const t = $("#toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1800); }
+/* ---------- helpers ---------- */
+function toast(s, ms) { const t = $("#toast"); t.textContent = s; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), ms || 1800); }
 function ago(s) {
   if (!s) return "—";
   const d = new Date(s.replace(" ", "T")), now = new Date();
@@ -281,95 +386,244 @@ function ago(s) {
   return days <= 0 ? "今日" : days === 1 ? "昨日" : days < 31 ? days + "日前" : s.slice(0, 10);
 }
 const isFresh = s => s && (Date.now() - new Date(s.replace(" ", "T"))) < 3 * 864e5;
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const pathRow = (k, p) => p ? `<div class="path"><span class="k">${k}</span><code>${esc(p)}</code><button class="copy" data-copy="${esc(p)}">写す</button></div>` : "";
-const GLYPH = {games: "遊", audio: "聴", read: "読"};
+const where = rows => { const h = rows.filter(Boolean).join(""); return h ? `<details class="where"><summary>ファイルの場所</summary><div class="paths">${h}</div></details>` : ""; };
+const openLink = (url, label, cls) => url ? `<a class="btn ja ${cls || ""}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : `<span class="btn ja off">未設定</span>`;
+const door = id => CAT.doors.find(d => d.id === id);
 
-function row(x) {
-  const pic = x.section === "games" && ART.hero ? `<img src="${ART.hero}" alt="">` : `<span class="medal">${GLYPH[x.section] || "書"}</span>`;
-  let open;
-  if (x.data) open = `<button class="btn" data-file="${esc(x.data)}" data-title="${esc(x.title)}">開く</button>`;
-  else if (x.url) open = `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">開く</a>`;
-  else open = `<span class="btn off">未設定</span>`;
-  return `<article class="lrow${x.pinned ? " pin" : ""}">
-    <div class="pic">${pic}</div>
+/* ---------- home ---------- */
+const UNITS = {quest: "本", audio: "本", genten: "件", kenja: "講義", media: "本の動画", links: "件"};
+function renderHome() {
+  $("#built").textContent = "目録の作成 " + CAT.built;
+  $("#doors").innerHTML = CAT.doors.map((d, i) => `<button class="door" data-go="${d.id}">
+      ${isFresh(d.updated) ? `<span class="new">更新</span>` : ""}
+      <div class="num">${ROMAN[i]}</div><h3>${esc(d.en)}</h3><p class="jname">${esc(d.ja)}</p>
+      <span class="count">${d.count} ${UNITS[d.kind === "items" ? "quest" : d.id] || "件"}</span></button>`).join("");
+  const n = CAT.shelf.reduce((a, c) => a + c.rows.length, 0);
+  $("#plaques").innerHTML = `
+    <button class="plaque" data-go="recent"><span class="pn">✦</span><span><b>最近変わったもの</b><span class="s">どれが最新か・何がいつ変わったか</span></span></button>
+    <button class="plaque" data-go="shelves"><span class="pn">✦</span><span><b>${esc(CAT.shelf_title)}</b><span class="s">${n} 件の場所と最新の更新日</span></span></button>`;
+}
+
+/* ---------- hall pages ---------- */
+function hallHead(i, en, ja, lead) {
+  return `<div class="hall-head">${i != null ? `<div class="num">${ROMAN[i]}</div>` : `<div class="num">✦</div>`}<div class="en">${esc(en)}</div><h2>${esc(ja)}</h2>${lead ? `<p>${esc(lead)}</p>` : ""}</div>`;
+}
+function itemCard(x, glyph) {
+  const pic = x.hero && ART.hero ? `<img src="${ART.hero}" alt="">` : `<span class="medal">${glyph || "書"}</span>`;
+  return `<article class="lrow"><div class="pic">${pic}</div>
     <div class="txt"><h4>${esc(x.title)}</h4><p class="detail">${esc(x.sub)}</p>
-      ${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}
+      ${x.note ? `<div class="inote">${esc(x.note)}</div>` : ""}
       ${x.master_ok === false ? `<div class="warn">正本が見つかりません（場所が変わった可能性）</div>` : ""}
-      <div class="paths">${pathRow("正本", x.master)}${pathRow("工房", x.workshop)}${x.drive_folder ? pathRow("ドライブ", x.drive_folder) : ""}</div></div>
+      ${where([pathRow("正本", x.master), pathRow("工房", x.workshop)])}</div>
     <div class="meta">${x.version ? `<span class="ver">${esc(x.version)}</span>` : ""}
       <span class="${isFresh(x.updated) ? "fresh" : ""}">更新 ${esc(ago(x.updated))}</span>
-      ${x.updated ? `<span style="font-size:12px">${esc(x.updated)}</span>` : ""}
-      ${open}</div>
-  </article>`;
+      ${x.updated ? `<small>${esc(x.updated)}</small>` : ""}
+      ${openLink(x.url, "開く")}</div></article>`;
 }
-const head = (id, i, en, ja, lead) => `<div class="hall-head" id="${id}"><div class="num">${ROMAN[i]}</div><div class="en">${esc(en)}</div><h2>${esc(ja)}</h2>${lead ? `<p>${esc(lead)}</p>` : ""}</div>`;
 
-function render() {
-  const items = CAT.items;
-  $("#built").textContent = "目録の作成 " + CAT.built;
-  const halls = [];
-  const pinned = items.filter(x => x.pinned);
-  if (pinned.length) halls.push({id: "desk", en: "At the Desk", ja: "机の上", lead: "いま取り組んでいるもの", count: pinned.length,
-    html: `<div class="cards">${pinned.map(row).join("")}</div>`});
+const RENDER = {
+  items(d) { return `<div class="cards">${d.items.map(x => itemCard(x, "遊")).join("")}</div>`; },
 
-  const recent = [
-    ...items.filter(x => x.updated).map(x => ({when: x.updated, what: x.title, kind: "目録"})),
-    ...CAT.shelf.flatMap(c => c.rows.filter(r => r.updated).map(r => ({when: r.updated, what: r.name, kind: c.title})))
-  ].sort((a, b) => b.when.localeCompare(a.when)).slice(0, 10);
-  halls.push({id: "recent", en: "Recently Changed", ja: "最近変わったもの", lead: "正本の中でいちばん新しいファイルの時刻の順（目録を作った時点）", count: recent.length,
-    html: `<div class="panel">${recent.map(r => `<div class="rrow"><span class="when ${isFresh(r.when) ? "fresh" : ""}">${esc(ago(r.when))}</span><span class="what">${esc(r.what)}</span><span class="kind">${esc(r.kind)}</span></div>`).join("")}</div>`});
+  audio(d) {
+    const total = d.tracks.reduce((a, t) => a + t.sec, 0);
+    return `<div class="player" id="player">
+        <div class="now"><b id="p-no">—</b><span id="p-name"></span></div>
+        <div class="state" id="p-state"></div>
+        <audio id="p-audio" controls preload="none"></audio>
+        <div class="ctl">
+          <button class="btn ghost ja" data-p="prev">⏮ 前へ</button>
+          <button class="btn ghost ja" data-p="back15">15秒戻る</button>
+          <button class="btn ghost ja" data-p="next">次へ ⏭</button>
+          <select id="p-rate" aria-label="速さ">${[1, 1.25, 1.5, 1.75, 2].map(r => `<option value="${r}">速さ ${r.toFixed(2).replace(/0$/, "")}</option>`).join("")}</select>
+          <button class="btn ghost ja" data-p="loop" id="p-loop">最後まで行ったら最初へ</button>
+        </div></div>
+      <div class="box"><ul class="tracks" id="tracks">${d.tracks.map((t, i) => `<li data-t="${i}"><span class="no">${esc(t.no)}</span><span class="nm">${esc(t.name)}</span><span class="du">${mmss(t.sec)}</span></li>`).join("")}</ul></div>
+      <div class="note">全 ${d.tracks.length} 本・約 ${Math.round(total / 60)} 分。聴きかけの位置はこの端末に覚えておき、次に開いたときに続きから始められます。最終更新 ${esc(ago(d.updated))}。${where([pathRow("棚", d.master), pathRow("工房", d.workshop)])}</div>
+      ${d.others.length ? `<div class="sub-h">${esc(d.others_title)}</div><div class="cards">${d.others.map(x => itemCard(x, "聴")).join("")}</div>` : ""}`;
+  },
 
-  for (const s of CAT.sections) {
-    const xs = items.filter(x => x.section === s.id);
-    if (!xs.length) continue;
-    halls.push({id: "s-" + s.id, en: s.en, ja: s.title, lead: s.note, count: xs.length, html: `<div class="cards">${xs.map(row).join("")}</div>`});
+  genten(d) {
+    const grp = (g, gi) => `<div class="grp ${g.some(l => /英語|English/.test(l.label)) ? "en" : ""}">${g.map(l => openLink(l.url, l.label)).join("")}</div>`;
+    return `<div class="box">${d.rows.map(r => `<div class="grow"><h4>${esc(r.name)}</h4><div class="formal">${esc(r.formal)}</div>${r.groups.map(grp).join("")}</div>`).join("")}</div>
+      ${d.note ? `<div class="note">${esc(d.note)}</div>` : ""}
+      ${d.extra.length ? `<div class="sub-h">手元の書籍</div><div class="box">${d.extra.map(e => `<div class="grow"><h4>${esc(e.name)}</h4><div class="formal">${esc(e.formal)}</div>
+        <div class="meta">${e.ok ? `更新 ${esc(ago(e.updated))}` : `<span class="fresh">見つかりません</span>`}</div>${where([pathRow("場所", e.path)])}</div>`).join("")}</div>` : ""}
+      ${d.local_index ? `<div class="note">手元に保存してあるものの一覧（インベントリ）${where([pathRow("一覧", d.local_index)])}</div>` : ""}`;
+  },
+
+  kenja(d) {
+    return `<div class="boards">${d.lessons.map((l, i) => `<button class="board${l.missing ? " missing" : ""}" data-kenja="${i}">
+        <div class="bn">LECTIO ${ROMAN[i] || i + 1}</div><h4>${esc(l.title)}</h4><p>${esc(l.sub)}</p><span class="go">${l.missing ? "見つかりません" : "開く →"}</span></button>`).join("")}</div>
+      <div class="note">開くまでに数秒かかります（1講義 10〜20MB）。${PHONE ? "この端末ではスマホ用（縦持ち）の版が開きます。" : "この端末ではパソコン用の版が開きます。"}${where([pathRow("出来上がり", d.master), pathRow("工房", d.workshop)])}</div>`;
+  },
+
+  media(d) {
+    return d.series.map((s, si) => `<section class="series"><h3>${esc(s.title)}</h3><p class="desc">${esc(s.desc)}</p>
+        <div class="ls">${s.links.map(l => openLink(l.url, l.label, "ghost")).join("")}</div>
+        <div class="vids" data-series="${si}">${vids(s, 0, 12)}</div>
+        ${s.videos.length > 12 ? `<button class="btn ghost ja more" data-more="${si}">さらに表示（全 ${s.videos.length} 本）</button>` : ""}</section>`).join("")
+      + `<div class="note">動画の一覧は TLF のメディアの一覧から作っています（TLF 側を更新すると、ここにも反映されます）。</div>`;
+  },
+
+  links(d) {
+    const ic = x => x.icon && d.icons[x.icon] ? `<img src="${d.icons[x.icon]}" alt="">` : `<span class="ic">${esc(x.title.slice(0, 1))}</span>`;
+    const lk = x => `<a class="lk" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${ic(x)}<span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span><span class="arrow">↗</span></a>`;
+    return (d.pinned.length ? `<div class="pins">${d.pinned.map(lk).join("")}</div>` : "")
+      + d.sections.map(s => `<div class="sub-h">${esc(s.heading)}</div><div class="box">${s.items.map(lk).join("")}</div>`).join("");
   }
+};
+function vids(s, from, to) {
+  return s.videos.slice(from, to).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
+    <img loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt=""><span>${esc(v.title)}</span></a>`).join("");
+}
 
-  const n = CAT.shelf.reduce((a, c) => a + c.rows.length, 0);
-  halls.push({id: "shelves", en: "The Shelves", ja: CAT.shelf_title, lead: CAT.shelf_lead, count: n,
-    html: CAT.shelf.map(c => `<details class="shelf"><summary>${esc(c.title)}<span>${c.rows.length}</span></summary>${c.rows.map(r => `
+function renderRecent() {
+  const rows = [];
+  for (const d of CAT.doors) {
+    if (d.items) d.items.forEach(x => x.updated && rows.push({when: x.updated, what: x.title, kind: d.ja}));
+    if (d.others) d.others.forEach(x => x.updated && rows.push({when: x.updated, what: x.title, kind: d.ja}));
+    if (d.tracks) d.tracks.forEach(t => rows.push({when: t.updated, what: t.no + "　" + t.name, kind: d.ja}));
+    if (d.lessons) d.lessons.forEach(l => l.updated && rows.push({when: l.updated, what: l.title, kind: d.ja}));
+    if (d.extra) d.extra.forEach(e => e.updated && rows.push({when: e.updated, what: e.name, kind: d.ja}));
+  }
+  CAT.shelf.forEach(c => c.rows.forEach(r => r.updated && rows.push({when: r.updated, what: r.name, kind: c.title})));
+  rows.sort((a, b) => b.when.localeCompare(a.when));
+  return hallHead(null, "Recently Changed", "最近変わったもの", "正本の中でいちばん新しいファイルの時刻の順（目録を作った時点）")
+    + `<div class="box">${rows.slice(0, 30).map(r => `<div class="rrow"><span class="when ${isFresh(r.when) ? "fresh" : ""}">${esc(ago(r.when))}</span><span class="what">${esc(r.what)}</span><span class="kind">${esc(r.kind)}</span></div>`).join("")}</div>`;
+}
+function renderShelves() {
+  return hallHead(null, "The Shelves", CAT.shelf_title, CAT.shelf_lead)
+    + CAT.shelf.map(c => `<details class="shelf"><summary>${esc(c.title)}<span>${c.rows.length} 件</span></summary>${c.rows.map(r => `
       <div class="srow"><div class="n">${esc(r.name)}</div>
         <div class="m"><span class="${isFresh(r.updated) ? "fresh" : ""}">更新 ${esc(ago(r.updated))}${r.updated ? "（" + esc(r.updated) + "）" : ""}</span>・${r.files} ファイル${r.ok ? "" : "・<span class='fresh'>リンク切れ</span>"}</div>
-        ${pathRow("場所", r.path)}</div>`).join("")}</details>`).join("")});
-
-  HALLS = halls;
-  $("#doors").innerHTML = halls.map((h, i) => `<button class="door" data-go="${h.id}"><div class="num">${ROMAN[i]}</div><h3>${esc(h.en)}</h3><p class="jname">${esc(h.ja)}</p><span class="count">${h.count} items</span></button>`).join("");
-  route();
+        <div class="paths">${pathRow("場所", r.path)}</div></div>`).join("")}</details>`).join("");
 }
 
-// 画面の切り替え: #/ がトップ（扉）、#/棚の名前 がその棚のページ。ブラウザの「戻る」でもトップに戻れる
+/* ---------- routing: #/ = top, #/<door id> = that door's page ---------- */
 function route() {
   if (!CAT) return;
-  const m = location.hash.match(/^#\/(.+)$/);
-  const i = m ? HALLS.findIndex(h => h.id === decodeURIComponent(m[1])) : -1;
-  if (i >= 0) {
-    const h = HALLS[i];
-    $("#main").innerHTML = head(h.id, i, h.en, h.ja, h.lead) + h.html;
+  closeViewer();
+  const m = location.hash.match(/^#\/(.+)$/), id = m ? decodeURIComponent(m[1]) : "";
+  const i = CAT.doors.findIndex(d => d.id === id);
+  let html = "";
+  if (i >= 0) { const d = CAT.doors[i]; html = hallHead(i, d.en, d.ja, d.lead) + RENDER[d.kind](d); }
+  else if (id === "recent") html = renderRecent();
+  else if (id === "shelves") html = renderShelves();
+  if (html) {
+    if (!(i >= 0 && CAT.doors[i].kind === "audio")) Player.detach();
+    $("#main").innerHTML = html;
     $("#home").classList.add("hidden"); $("#hall").classList.remove("hidden");
+    if (i >= 0 && CAT.doors[i].kind === "audio") Player.attach(CAT.doors[i]);
   } else {
+    Player.detach();
     $("#hall").classList.add("hidden"); $("#home").classList.remove("hidden"); $("#main").innerHTML = "";
   }
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 
-document.addEventListener("click", async e => {
-  const g = e.target.closest("[data-go]");
-  if (g) { location.hash = "#/" + g.dataset.go; return; }
-  if (e.target.closest("[data-home]")) { location.hash = "#/"; return; }
-  const c = e.target.closest("[data-copy]");
-  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("場所を写しました（Finder で ⌘⇧G に貼る）"); } catch (_) { toast("写せませんでした"); } return; }
-  const f = e.target.closest("[data-file]");
-  if (f) {
-    try {
-      const data = await openFile(f.dataset.file);
-      if (blobUrl) URL.revokeObjectURL(blobUrl);
-      blobUrl = URL.createObjectURL(new Blob([data], {type: "text/html"}));
-      $("#vtitle").textContent = f.dataset.title; $("#vframe").src = blobUrl; $("#viewer").classList.remove("hidden");
-    } catch (err) { toast("開けませんでした（" + err.message + "）"); }
+/* ---------- audio player (decrypts each track; keeps playing across pages is not needed) ---------- */
+const Player = (() => {
+  let d = null, cur = -1, loop = true, rate = 1, urls = {}, loading = {}, lastSave = 0, a = null;
+  const st = s => { const e = $("#p-state"); if (e) e.textContent = s; };
+  function fetchTrack(i) {
+    if (!d || i < 0 || i >= d.tracks.length) return Promise.resolve(null);
+    if (urls[i]) return Promise.resolve(urls[i]);
+    if (loading[i]) return loading[i];
+    loading[i] = openFile(d.tracks[i].data).then(b => (urls[i] = URL.createObjectURL(new Blob([b], {type: "audio/mp4"})))).finally(() => delete loading[i]);
+    return loading[i];
   }
+  function tidy() { for (const k of Object.keys(urls)) if (+k < cur - 1 || +k > cur + 1) { URL.revokeObjectURL(urls[k]); delete urls[k]; } }
+  function show() {
+    if (!d || cur < 0) return;
+    const t = d.tracks[cur];
+    $("#p-no").textContent = t.no; $("#p-name").textContent = t.name;
+    document.querySelectorAll("#tracks li").forEach((li, i) => li.classList.toggle("cur", i === cur));
+  }
+  function save(sec) { if (d && cur >= 0) localStorage.setItem(POS, JSON.stringify({no: d.tracks[cur].no, sec: Math.floor(sec || 0)})); }
+  async function go(i, sec) {
+    if (!d) return;
+    if (i >= d.tracks.length) { if (!loop) return; i = 0; }
+    if (i < 0) i = 0;
+    cur = i; show(); st("読み込み中…");
+    try {
+      const u = await fetchTrack(i);
+      if (cur !== i || !a) return;
+      a.src = u; a.playbackRate = rate;
+      if (sec) a.addEventListener("loadedmetadata", function f() { a.currentTime = sec; a.removeEventListener("loadedmetadata", f); });
+      await a.play().then(() => st(""), () => st("▶ を押すと始まります"));
+      a.playbackRate = rate;
+      media(); tidy(); save(sec);
+      fetchTrack(i + 1 < d.tracks.length ? i + 1 : 0).catch(() => {});
+    } catch (e) { st("読み込みに失敗しました（" + e.message + "）。もう一度押してください"); }
+  }
+  function media() {
+    if (!("mediaSession" in navigator) || !d) return;
+    const t = d.tracks[cur];
+    navigator.mediaSession.metadata = new MediaMetadata({title: t.no + "　" + t.name, artist: d.ja, album: "Studiolo Segreto"});
+    navigator.mediaSession.setActionHandler("previoustrack", () => go(cur - 1, 0));
+    navigator.mediaSession.setActionHandler("nexttrack", () => go(cur + 1, 0));
+    navigator.mediaSession.setActionHandler("seekbackward", () => { a.currentTime = Math.max(0, a.currentTime - 15); });
+    navigator.mediaSession.setActionHandler("seekforward", () => { a.currentTime += 15; });
+  }
+  function attach(door) {
+    d = door; a = $("#p-audio");
+    rate = +(localStorage.getItem(POS + "_rate") || 1); $("#p-rate").value = String(rate);
+    $("#p-loop").classList.toggle("on", loop);
+    a.addEventListener("ended", () => go(cur + 1, 0));
+    a.addEventListener("play", () => { a.playbackRate = rate; st(""); });
+    a.addEventListener("timeupdate", () => { if (Date.now() - lastSave > 10000) { lastSave = Date.now(); save(a.currentTime); } });
+    $("#p-rate").onchange = e => { rate = +e.target.value; a.playbackRate = rate; localStorage.setItem(POS + "_rate", rate); };
+    let p = null; try { p = JSON.parse(localStorage.getItem(POS) || "null"); } catch (_) {}
+    const i = p ? d.tracks.findIndex(t => t.no === p.no) : -1;
+    cur = i >= 0 ? i : 0; show();
+    st(i >= 0 && p.sec ? `前回の続き（${mmss(p.sec)}）から始めるには、ここを押してください` : "聴きたいものを一覧から押すと始まります");
+    $("#p-state").onclick = () => { if (a.paused && !a.src) go(cur, i >= 0 ? p.sec : 0); };
+  }
+  function detach() { if (a) { save(a.currentTime); a.pause(); } for (const k of Object.keys(urls)) URL.revokeObjectURL(urls[k]); urls = {}; d = null; a = null; cur = -1; }
+  return {
+    attach, detach, stop: detach, go: i => go(i, 0),
+    cmd(c) {
+      if (!a) return;
+      if (c === "prev") go(cur - 1, 0);
+      else if (c === "next") go(cur + 1, 0);
+      else if (c === "back15") a.currentTime = Math.max(0, a.currentTime - 15);
+      else if (c === "loop") { loop = !loop; $("#p-loop").classList.toggle("on", loop); }
+    }
+  };
+})();
+
+/* ---------- viewer ---------- */
+async function openKenja(i) {
+  const l = door("kenja").lessons[i];
+  const name = (PHONE && l.phone) || l.pc;
+  toast("黒板を開いています…", 8000);
+  try {
+    const data = await openFile(name);
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(new Blob([data], {type: "text/html"}));
+    $("#vtitle").textContent = door("kenja").ja + "　" + l.title; $("#vframe").src = blobUrl; $("#viewer").classList.remove("hidden");
+    toast("開きました", 900);
+  } catch (err) { toast("開けませんでした（" + err.message + "）"); }
+}
+function closeViewer() { if ($("#viewer").classList.contains("hidden")) return; $("#viewer").classList.add("hidden"); $("#vframe").src = "about:blank"; if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; } }
+$("#vclose").onclick = closeViewer;
+
+/* ---------- clicks ---------- */
+document.addEventListener("click", async e => {
+  const t = e.target;
+  const g = t.closest("[data-go]"); if (g) { location.hash = "#/" + g.dataset.go; return; }
+  if (t.closest("[data-home]")) { location.hash = "#/"; return; }
+  const c = t.closest("[data-copy]");
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("場所を写しました（Finder で ⌘⇧G に貼る）"); } catch (_) { toast("写せませんでした"); } return; }
+  const tr = t.closest("[data-t]"); if (tr) { Player.go(+tr.dataset.t); return; }
+  const p = t.closest("[data-p]"); if (p) { Player.cmd(p.dataset.p); return; }
+  const k = t.closest("[data-kenja]"); if (k) { openKenja(+k.dataset.kenja); return; }
+  const mo = t.closest("[data-more]");
+  if (mo) { const s = door("media").series[+mo.dataset.more]; document.querySelector(`[data-series="${mo.dataset.more}"]`).innerHTML = vids(s, 0, s.videos.length); mo.remove(); }
 });
-$("#vclose").onclick = () => { $("#viewer").classList.add("hidden"); $("#vframe").src = "about:blank"; };
 
 (async () => {
   const saved = localStorage.getItem(STORE);
