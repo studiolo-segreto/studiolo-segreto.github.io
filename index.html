@@ -479,7 +479,7 @@ function vids(list, from, to) {
   return list.slice(from, to).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
     <img loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt=""><span>${v.date ? `<em class="vd${isFresh(v.date + " 00:00") ? " fresh" : ""}">${esc(v.date)}</em>` : ""}${esc(v.title)}</span></a>`).join("");
 }
-/* 博士のメディア: 手元の記録（目録）と、GAS が毎日取り込む新着（d._live）を合わせる */
+/* media: merge the stored list with the daily feed (d._live) */
 function mediaBody(d) {
   const live = d._live || {};
   return d.series.map((s, si) => {
@@ -488,7 +488,7 @@ function mediaBody(d) {
       s._list = live.cosmic && live.cosmic.length ? live.cosmic : s.episodes;
       return `<section class="series"><h3>${esc(s.title)}</h3><p class="desc">${esc(s.desc)}</p>${links}
         <div class="epplayer"><div class="epnow" id="ep-now">回を選ぶと、ここで再生します（公式の配信の音声）</div><audio id="ep-audio" controls preload="none"></audio></div>
-        <div class="box"><ul class="tracks">${s._list.map((e, i) => `<li data-ep="${si}:${i}"><span class="no">${esc(e.date)}</span><span class="nm">${esc(e.title.replace(/^Cosmic Radio\s*/i, ""))}</span><span class="du">${e.dur ? mmss(e.dur) : ""}</span></li>`).join("")}</ul></div></section>`;
+        <div class="box"><ul class="tracks">${s._list.map((e, i) => `<li data-ep="${si}:${i}"><span class="no">${esc(e.date)}</span><span class="nm">${esc(s.strip && e.title.startsWith(s.strip) ? e.title.slice(s.strip.length).trim() : e.title)}</span><span class="du">${e.dur ? mmss(e.dur) : ""}</span></li>`).join("")}</ul></div></section>`;
     }
     const seen = new Set(), list = [];
     for (const v of (live.academia || []).concat(s.videos || [])) if (!seen.has(v.id)) { seen.add(v.id); list.push(v); }
