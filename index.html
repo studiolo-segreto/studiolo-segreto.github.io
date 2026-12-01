@@ -200,6 +200,7 @@ details.where[open] summary:before{content:"▾ "}
 .bk .y{flex:0 0 4.2em;font:700 13px/1.5 var(--mincho);color:var(--gold)}
 .bk .t{flex:1;min-width:0;font:700 15px/1.55 var(--mincho);color:var(--parch)}
 .bk .t small{display:block;font:500 12px/1.5 var(--mincho);color:var(--muted)}
+.series .static.unoff{border-color:var(--wine-hi);color:var(--wine-hi)}
 .series .static{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;border:1px solid var(--gold-lo);font:600 11px/1.4 var(--mincho);color:var(--muted);vertical-align:middle}
 
 /* media */
@@ -532,8 +533,8 @@ function mediaBody(d) {
     for (const v of (live[s.id] || []).concat(s.videos || [])) if (!seen.has(v.id)) { seen.add(v.id); list.push(v); }
     const dated = list.filter(v => v.date).sort((a, b) => b.date.localeCompare(a.date));
     s._list = dated.concat(list.filter(v => !v.date));
-    return `<section class="series"><h3>${esc(s.title)}${s.static ? `<span class="static">10月時点の一覧</span>` : ""}</h3><p class="desc">${esc(s.desc)}${s.note ? `<br><small>${esc(s.note)}</small>` : ""}</p>${links}
-      <div class="vids" data-series="${si}">${vids(s._list, 0, 12)}</div>
+    return `<section class="series"><h3>${esc(s.title)}${s.unofficial ? `<span class="static unoff">非公式のリンク</span>` : s.static ? `<span class="static">10月時点の一覧</span>` : ""}</h3><p class="desc">${esc(s.desc)}${s.note ? `<br><small>${esc(s.note)}</small>` : ""}</p>${links}
+      ${s._list.length ? `<div class="vids" data-series="${si}">${vids(s._list, 0, 12)}</div>` : ""}
       ${s._list.length > 12 ? `<button class="btn ghost ja more" data-more="${si}">さらに表示（全 ${s._list.length} 本）</button>` : ""}</section>`;
   }).join("");
 }
