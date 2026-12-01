@@ -185,6 +185,22 @@ details.where[open] summary:before{content:"▾ "}
 .board p{margin:0;font:500 13px/1.6 var(--mincho);color:rgba(238,240,230,.72)}
 .board .go{position:absolute;right:14px;bottom:12px;font:700 12px/1 var(--mincho);color:#f3dca2}
 .board.missing{opacity:.45;pointer-events:none}
+.board.plate{border:1px solid var(--gold);background:radial-gradient(ellipse at 30% 15%,rgba(243,220,162,.12),transparent 60%),linear-gradient(180deg,#1f2c55,#0d1222);color:var(--parch);
+  box-shadow:inset 0 0 0 4px rgba(10,13,23,.6),inset 0 0 0 5px rgba(154,47,63,.6),0 14px 30px rgba(0,0,0,.5)}
+.board.plate .bn{color:var(--gold)}
+.board.plate h4{color:var(--gold-hi)}
+.board.plate p{color:var(--muted)}
+.bookbar{max-width:1000px;margin:0 auto 12px;display:flex;gap:12px;align-items:center}
+.bookbar input{flex:1;min-width:0;min-height:42px;padding:8px 12px;border-radius:4px;border:1px solid var(--gold-lo);background:rgba(10,13,23,.7);color:var(--parch);font:500 15px/1.4 var(--mincho);outline:none}
+.bookbar input:focus{border-color:var(--gold)}
+.bookbar span{flex:none;font:500 13px/1 var(--mincho);color:var(--muted)}
+.bk{display:flex;gap:14px;align-items:baseline;padding:11px 18px;border-top:1px solid rgba(216,178,106,.16);text-decoration:none;color:var(--text)}
+.bk:first-child{border-top:0}
+.bk:hover{background:rgba(216,178,106,.07)}
+.bk .y{flex:0 0 4.2em;font:700 13px/1.5 var(--mincho);color:var(--gold)}
+.bk .t{flex:1;min-width:0;font:700 15px/1.55 var(--mincho);color:var(--parch)}
+.bk .t small{display:block;font:500 12px/1.5 var(--mincho);color:var(--muted)}
+.series .static{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;border:1px solid var(--gold-lo);font:600 11px/1.4 var(--mincho);color:var(--muted);vertical-align:middle}
 
 /* media */
 .series{max-width:1000px;margin:0 auto 26px;padding:18px 18px 20px;border:1px solid var(--gold-lo);border-radius:8px;background:var(--panel);box-shadow:var(--frame)}
@@ -398,7 +414,7 @@ const openLink = (url, label, cls) => url ? `<a class="btn ja ${cls || ""}" href
 const door = id => CAT.doors.find(d => d.id === id);
 
 /* ---------- home ---------- */
-const UNITS = {quest: "本", audio: "本", genten: "件", kenja: "講義", media: "本の動画", links: "件"};
+const UNITS = {quest: "本", audio: "本", genten: "件", kenja: "講義", quests: "本", diagrams: "本", books: "冊", media: "本", links: "件"};
 function renderHome() {
   $("#built").textContent = "目録の作成 " + CAT.built;
   $("#doors").innerHTML = CAT.doors.map((d, i) => `<button class="door" data-go="${d.id}">
@@ -464,6 +480,18 @@ const RENDER = {
       <div class="note">開くまでに数秒かかります（1講義 10〜20MB）。${PHONE ? "この端末ではスマホ用（縦持ち）の版が開きます。" : "この端末ではパソコン用の版が開きます。"}${where([pathRow("出来上がり", d.master), pathRow("工房", d.workshop)])}</div>`;
   },
 
+  files(d) {
+    return `<div class="boards">${d.files.map((f, i) => `<button class="board ${d.look || ""}${f.missing ? " missing" : ""}" data-open="${d.id}:${i}">
+        <div class="bn">${ROMAN[i] || i + 1}</div><h4>${esc(f.title)}</h4><p>${esc(f.sub)}</p><span class="go">${f.missing ? "見つかりません" : "開く →"}</span></button>`).join("")}</div>
+      <div class="note">${d.files.map(f => `${esc(f.title)}：更新 ${esc(ago(f.updated))}${where([pathRow("正本", f.master), pathRow("工房", f.workshop)])}`).join("<br>")}</div>`;
+  },
+
+  books(d) {
+    return `<div class="bookbar"><input id="bookq" type="search" placeholder="書名・出版社・年で探す" aria-label="書名で探す"><span id="bookn"></span></div>
+      <div class="box" id="booklist">${bookRows(d.books)}</div>
+      ${d.note ? `<div class="note">${esc(d.note)}</div>` : ""}${d.local ? `<div class="note">手元の著作一覧（読書の記録つき）${where([pathRow("場所", d.local)])}</div>` : ""}`;
+  },
+
   media(d) {
     return `<div class="note" id="media-live">${d.feed ? "新着を読みに行っています…" : "新着の自動取り込みはまだ設置されていません。手元の記録（" + esc(d.fetched || "—") + " 時点）を表示しています。"}</div><div id="media-body">${mediaBody(d)}</div>`;
   },
@@ -480,6 +508,16 @@ function vids(list, from, to) {
     <img loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt=""><span>${v.date ? `<em class="vd${isFresh(v.date + " 00:00") ? " fresh" : ""}">${esc(v.date)}</em>` : ""}${esc(v.title)}</span></a>`).join("");
 }
 /* media: merge the stored list with the daily feed (d._live) */
+function bookRows(list) {
+  return list.map(b => `<a class="bk" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer"><span class="y">${esc(b.year || "")}</span>
+    <span class="t">${esc(b.title)}<small>${esc([b.publisher, b.role].filter(Boolean).join("・"))}</small></span></a>`).join("");
+}
+document.addEventListener("input", e => {
+  if (e.target.id !== "bookq") return;
+  const q = e.target.value.trim().toLowerCase(), all = door("books").books;
+  const hit = q ? all.filter(b => [b.title, b.publisher, b.year, b.role].join(" ").toLowerCase().includes(q)) : all;
+  $("#booklist").innerHTML = bookRows(hit); $("#bookn").textContent = hit.length + " 冊";
+});
 function mediaBody(d) {
   const live = d._live || {};
   return d.series.map((s, si) => {
@@ -494,7 +532,7 @@ function mediaBody(d) {
     for (const v of (live[s.id] || []).concat(s.videos || [])) if (!seen.has(v.id)) { seen.add(v.id); list.push(v); }
     const dated = list.filter(v => v.date).sort((a, b) => b.date.localeCompare(a.date));
     s._list = dated.concat(list.filter(v => !v.date));
-    return `<section class="series"><h3>${esc(s.title)}</h3><p class="desc">${esc(s.desc)}</p>${links}
+    return `<section class="series"><h3>${esc(s.title)}${s.static ? `<span class="static">10月時点の一覧</span>` : ""}</h3><p class="desc">${esc(s.desc)}${s.note ? `<br><small>${esc(s.note)}</small>` : ""}</p>${links}
       <div class="vids" data-series="${si}">${vids(s._list, 0, 12)}</div>
       ${s._list.length > 12 ? `<button class="btn ghost ja more" data-more="${si}">さらに表示（全 ${s._list.length} 本）</button>` : ""}</section>`;
   }).join("");
@@ -507,7 +545,7 @@ async function mediaLive(d) {
     if (!note()) return;
     const a = $("#ep-audio");
     if (!a || a.paused) $("#media-body").innerHTML = mediaBody(d);
-    note().textContent = "新着は毎日自動で取り込んでいます（最終の取り込み " + (d._live.fetched || "—") + "）。"
+    note().textContent = "新着は週に1回（月曜の朝）自動で取り込んでいます（最終の取り込み " + (d._live.fetched || "—") + "）。"
       + (d._live.errors && Object.keys(d._live.errors).length ? "　※前回の取り込みで一部が失敗しました。" : "");
   } catch (e) { if (note()) note().textContent = "新着を読めませんでした（" + e.message + "）。手元の記録（" + (d.fetched || "—") + " 時点）を表示しています。"; }
 }
@@ -520,6 +558,7 @@ function renderRecent() {
     if (d.tracks) d.tracks.forEach(t => rows.push({when: t.updated, what: t.no + "　" + t.name, kind: d.ja}));
     if (d.lessons) d.lessons.forEach(l => l.updated && rows.push({when: l.updated, what: l.title, kind: d.ja}));
     if (d.extra) d.extra.forEach(e => e.updated && rows.push({when: e.updated, what: e.name, kind: d.ja}));
+    if (d.files) d.files.forEach(f => f.updated && rows.push({when: f.updated, what: f.title, kind: d.ja}));
   }
   CAT.shelf.forEach(c => c.rows.forEach(r => r.updated && rows.push({when: r.updated, what: r.name, kind: c.title})));
   rows.sort((a, b) => b.when.localeCompare(a.when));
@@ -630,6 +669,16 @@ const Player = (() => {
 })();
 
 /* ---------- viewer ---------- */
+async function openDoc(name, title) {
+  toast("開いています…", 8000);
+  try {
+    const data = await openFile(name);
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(new Blob([data], {type: "text/html"}));
+    $("#vtitle").textContent = title; $("#vframe").src = blobUrl; $("#viewer").classList.remove("hidden");
+    toast("開きました", 900);
+  } catch (err) { toast("開けませんでした（" + err.message + "）"); }
+}
 async function openKenja(i) {
   const l = door("kenja").lessons[i];
   const name = (PHONE && l.phone) || l.pc;
@@ -655,6 +704,8 @@ document.addEventListener("click", async e => {
   const tr = t.closest("[data-t]"); if (tr) { Player.go(+tr.dataset.t); return; }
   const p = t.closest("[data-p]"); if (p) { Player.cmd(p.dataset.p); return; }
   const k = t.closest("[data-kenja]"); if (k) { openKenja(+k.dataset.kenja); return; }
+  const o = t.closest("[data-open]");
+  if (o) { const [id, i] = o.dataset.open.split(":"), d = door(id), f = d.files[+i]; openDoc(f.data, d.ja + "　" + f.title); return; }
   const mo = t.closest("[data-more]");
   if (mo) { const s = door("media").series[+mo.dataset.more]; document.querySelector(`[data-series="${mo.dataset.more}"]`).innerHTML = vids(s._list, 0, s._list.length); mo.remove(); return; }
   const ep = t.closest("[data-ep]");
