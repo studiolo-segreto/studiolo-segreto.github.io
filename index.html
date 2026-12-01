@@ -485,13 +485,13 @@ function mediaBody(d) {
   return d.series.map((s, si) => {
     const links = `<div class="ls">${s.links.map(l => openLink(l.url, l.label, "ghost")).join("")}</div>`;
     if (s.episodes) {
-      s._list = live.cosmic && live.cosmic.length ? live.cosmic : s.episodes;
+      s._list = live[s.id] && live[s.id].length ? live[s.id] : s.episodes;
       return `<section class="series"><h3>${esc(s.title)}</h3><p class="desc">${esc(s.desc)}</p>${links}
         <div class="epplayer"><div class="epnow" id="ep-now">回を選ぶと、ここで再生します（公式の配信の音声）</div><audio id="ep-audio" controls preload="none"></audio></div>
         <div class="box"><ul class="tracks">${s._list.map((e, i) => `<li data-ep="${si}:${i}"><span class="no">${esc(e.date)}</span><span class="nm">${esc(s.strip && e.title.startsWith(s.strip) ? e.title.slice(s.strip.length).trim() : e.title)}</span><span class="du">${e.dur ? mmss(e.dur) : ""}</span></li>`).join("")}</ul></div></section>`;
     }
     const seen = new Set(), list = [];
-    for (const v of (live.academia || []).concat(s.videos || [])) if (!seen.has(v.id)) { seen.add(v.id); list.push(v); }
+    for (const v of (live[s.id] || []).concat(s.videos || [])) if (!seen.has(v.id)) { seen.add(v.id); list.push(v); }
     const dated = list.filter(v => v.date).sort((a, b) => b.date.localeCompare(a.date));
     s._list = dated.concat(list.filter(v => !v.date));
     return `<section class="series"><h3>${esc(s.title)}</h3><p class="desc">${esc(s.desc)}</p>${links}
@@ -508,7 +508,7 @@ async function mediaLive(d) {
     const a = $("#ep-audio");
     if (!a || a.paused) $("#media-body").innerHTML = mediaBody(d);
     note().textContent = "新着は毎日自動で取り込んでいます（最終の取り込み " + (d._live.fetched || "—") + "）。"
-      + (d._live.academiaErr || d._live.cosmicErr ? "　※前回の取り込みで一部が失敗しました。" : "");
+      + (d._live.errors && Object.keys(d._live.errors).length ? "　※前回の取り込みで一部が失敗しました。" : "");
   } catch (e) { if (note()) note().textContent = "新着を読めませんでした（" + e.message + "）。手元の記録（" + (d.fetched || "—") + " 時点）を表示しています。"; }
 }
 
