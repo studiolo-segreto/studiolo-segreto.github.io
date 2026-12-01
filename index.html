@@ -197,6 +197,11 @@ details.where[open] summary:before{content:"▾ "}
 .vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
 .vid span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:6px 8px 8px;font:500 12px/1.5 var(--mincho)}
 .more{display:block;margin:14px auto 0}
+.vid em.vd{display:block;font:600 11px/1.3 var(--mincho);font-style:normal;color:var(--muted);margin-bottom:2px}
+.epplayer{position:sticky;top:8px;z-index:4;margin:0 0 12px;padding:10px 12px;border:1px solid var(--gold-lo);border-radius:6px;background:linear-gradient(180deg,rgba(40,18,30,.97),rgba(10,13,23,.98))}
+.series .tracks li .no{flex-basis:6.6em;font-size:13px}
+.epnow{font:700 14px/1.5 var(--mincho);color:var(--gold-hi);margin-bottom:6px}
+.epplayer audio{width:100%}
 
 /* links */
 .pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto}
@@ -460,11 +465,7 @@ const RENDER = {
   },
 
   media(d) {
-    return d.series.map((s, si) => `<section class="series"><h3>${esc(s.title)}</h3><p class="desc">${esc(s.desc)}</p>
-        <div class="ls">${s.links.map(l => openLink(l.url, l.label, "ghost")).join("")}</div>
-        <div class="vids" data-series="${si}">${vids(s, 0, 12)}</div>
-        ${s.videos.length > 12 ? `<button class="btn ghost ja more" data-more="${si}">さらに表示（全 ${s.videos.length} 本）</button>` : ""}</section>`).join("")
-      + `<div class="note">動画の一覧は TLF のメディアの一覧から作っています（TLF 側を更新すると、ここにも反映されます）。</div>`;
+    return `<div class="note" id="media-live">${d.feed ? "新着を読みに行っています…" : "新着の自動取り込みはまだ設置されていません。手元の記録（" + esc(d.fetched || "—") + " 時点）を表示しています。"}</div><div id="media-body">${mediaBody(d)}</div>`;
   },
 
   links(d) {
@@ -474,9 +475,41 @@ const RENDER = {
       + d.sections.map(s => `<div class="sub-h">${esc(s.heading)}</div><div class="box">${s.items.map(lk).join("")}</div>`).join("");
   }
 };
-function vids(s, from, to) {
-  return s.videos.slice(from, to).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
-    <img loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt=""><span>${esc(v.title)}</span></a>`).join("");
+function vids(list, from, to) {
+  return list.slice(from, to).map(v => `<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener noreferrer">
+    <img loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt=""><span>${v.date ? `<em class="vd${isFresh(v.date + " 00:00") ? " fresh" : ""}">${esc(v.date)}</em>` : ""}${esc(v.title)}</span></a>`).join("");
+}
+/* 博士のメディア: 手元の記録（目録）と、GAS が毎日取り込む新着（d._live）を合わせる */
+function mediaBody(d) {
+  const live = d._live || {};
+  return d.series.map((s, si) => {
+    const links = `<div class="ls">${s.links.map(l => openLink(l.url, l.label, "ghost")).join("")}</div>`;
+    if (s.episodes) {
+      s._list = live.cosmic && live.cosmic.length ? live.cosmic : s.episodes;
+      return `<section class="series"><h3>${esc(s.title)}</h3><p class="desc">${esc(s.desc)}</p>${links}
+        <div class="epplayer"><div class="epnow" id="ep-now">回を選ぶと、ここで再生します（公式の配信の音声）</div><audio id="ep-audio" controls preload="none"></audio></div>
+        <div class="box"><ul class="tracks">${s._list.map((e, i) => `<li data-ep="${si}:${i}"><span class="no">${esc(e.date)}</span><span class="nm">${esc(e.title.replace(/^Cosmic Radio\s*/i, ""))}</span><span class="du">${e.dur ? mmss(e.dur) : ""}</span></li>`).join("")}</ul></div></section>`;
+    }
+    const seen = new Set(), list = [];
+    for (const v of (live.academia || []).concat(s.videos || [])) if (!seen.has(v.id)) { seen.add(v.id); list.push(v); }
+    const dated = list.filter(v => v.date).sort((a, b) => b.date.localeCompare(a.date));
+    s._list = dated.concat(list.filter(v => !v.date));
+    return `<section class="series"><h3>${esc(s.title)}</h3><p class="desc">${esc(s.desc)}</p>${links}
+      <div class="vids" data-series="${si}">${vids(s._list, 0, 12)}</div>
+      ${s._list.length > 12 ? `<button class="btn ghost ja more" data-more="${si}">さらに表示（全 ${s._list.length} 本）</button>` : ""}</section>`;
+  }).join("");
+}
+async function mediaLive(d) {
+  if (!d.feed) return;
+  const note = () => $("#media-live");
+  try {
+    if (!d._live) { const r = await fetch(d.feed, {cache: "no-store", referrerPolicy: "no-referrer"}); if (!r.ok) throw new Error(r.status); d._live = await r.json(); }
+    if (!note()) return;
+    const a = $("#ep-audio");
+    if (!a || a.paused) $("#media-body").innerHTML = mediaBody(d);
+    note().textContent = "新着は毎日自動で取り込んでいます（最終の取り込み " + (d._live.fetched || "—") + "）。"
+      + (d._live.academiaErr || d._live.cosmicErr ? "　※前回の取り込みで一部が失敗しました。" : "");
+  } catch (e) { if (note()) note().textContent = "新着を読めませんでした（" + e.message + "）。手元の記録（" + (d.fetched || "—") + " 時点）を表示しています。"; }
 }
 
 function renderRecent() {
@@ -516,6 +549,7 @@ function route() {
     $("#main").innerHTML = html;
     $("#home").classList.add("hidden"); $("#hall").classList.remove("hidden");
     if (i >= 0 && CAT.doors[i].kind === "audio") Player.attach(CAT.doors[i]);
+    if (i >= 0 && CAT.doors[i].kind === "media") mediaLive(CAT.doors[i]);
   } else {
     Player.detach();
     $("#hall").classList.add("hidden"); $("#home").classList.remove("hidden"); $("#main").innerHTML = "";
@@ -622,7 +656,15 @@ document.addEventListener("click", async e => {
   const p = t.closest("[data-p]"); if (p) { Player.cmd(p.dataset.p); return; }
   const k = t.closest("[data-kenja]"); if (k) { openKenja(+k.dataset.kenja); return; }
   const mo = t.closest("[data-more]");
-  if (mo) { const s = door("media").series[+mo.dataset.more]; document.querySelector(`[data-series="${mo.dataset.more}"]`).innerHTML = vids(s, 0, s.videos.length); mo.remove(); }
+  if (mo) { const s = door("media").series[+mo.dataset.more]; document.querySelector(`[data-series="${mo.dataset.more}"]`).innerHTML = vids(s._list, 0, s._list.length); mo.remove(); return; }
+  const ep = t.closest("[data-ep]");
+  if (ep) {
+    const [si, i] = ep.dataset.ep.split(":").map(Number), e = door("media").series[si]._list[i], au = $("#ep-audio");
+    document.querySelectorAll("[data-ep]").forEach(li => li.classList.toggle("cur", li === ep));
+    $("#ep-now").textContent = e.date + "　" + e.title;
+    au.src = e.url; au.play().catch(() => {});
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: e.title, album: "Studiolo Segreto"});
+  }
 });
 
 (async () => {
